@@ -16,11 +16,25 @@ import { loadTables } from '../src/core/data/loader.ts'
 import type { TableSources } from '../src/core/data/loader.ts'
 import { validateTables } from '../src/core/data/validate.ts'
 import { autoUpgradeDaily, computeDay, createInitialState } from '../src/core/economy/production.ts'
-import { defenseMitigation } from '../src/core/disaster/disaster.ts'
+import { defenseMitigation, rollDisaster } from '../src/core/disaster/disaster.ts'
 import { maxDeviation, sampleDistribution, targetForDepth, weightsForDepth } from '../src/core/loot/loot.ts'
 import { gainFactor, lossRate, settleOffline } from '../src/core/offline/offline.ts'
 import { createRng } from '../src/core/rng.ts'
 import { snapshot, stageOf } from '../src/core/progression/axes.ts'
+import {
+  applyStage,
+  ceilingFor,
+  changeCur,
+  createAttributes,
+  damageCap,
+  invariantViolations,
+  restoreCap,
+} from '../src/core/attributes/attributes.ts'
+import { canScrap, degrade, durabilityMultiplier, isUsable, itemPower, repairDurability } from '../src/core/items/quality.ts'
+import { canAttach, detach, scrap, transfer } from '../src/core/items/parts.ts'
+import type { EquipItem, Part } from '../src/core/items/parts.ts'
+import { advanceClock, createClock, daysFromRealHours, drainDue, pushEvent } from '../src/core/time/time.ts'
+import type { DayEvent } from '../src/core/time/time.ts'
 
 // ---------------------------------------------------------------- 断言框架
 
@@ -228,6 +242,160 @@ section('防御减免')
   check('无设施时减免为 0', m0 === 0, `实际 ${m0}`)
   check('建塔与仓库后减免上升', m1 > m0, `${m0.toFixed(2)} → ${m1.toFixed(2)}`)
   check('减免不超过配置上限', m1 <= tables.constants.offline.defenseMitigationMax + 1e-9)
+}
+
+// ---------------------------------------------------------------- W2 · 灾变表外置
+
+section('灾变表（W2 外置）')
+
+{
+  check('共享灾变 8 种', tables.disasters.shared.length === 8, `实际 ${tables.disasters.shared.length}`)
+  const modes = ['easy', 'standard', 'advanced', 'wasteland'] as const
+  check(
+    '四档专属灾变齐全',
+    modes.every((m) => !!tables.disasters.exclusive[m]?.id),
+    modes.map((m) => `${m}:${tables.disasters.exclusive[m]?.id ?? '缺失'}`).join(' '),
+  )
+  check('每种专属都标注了它教的机制', modes.every((m) => !!tables.disasters.exclusive[m]?.teaches))
+
+  const ev = rollDisaster(1, 'standard', tables, createRng(1), false)
+  check('灾变判定可运行且返回结构合法', ev === null || typeof ev.def.id === 'string')
+}
+
+// ---------------------------------------------------------------- W2 · 属性 cap/cur
+
+section('属性系统（W2）')
+
+{
+  const bag = createAttributes(tables.attributes, 1)
+  check('初始化后无不变式违反', invariantViolations(bag).length === 0, invariantViolations(bag).join('; '))
+
+  const def = tables.attributes.attributes[0]
+  const c1 = ceilingFor(def, 1, tables.attributes)
+  check('阶段 1 的 ceiling 等于 baseCap', c1 === def.baseCap, `${c1} vs ${def.baseCap}`)
+
+  const before = bag[def.id].cap
+  const applied = damageCap(bag, def.id, 30)
+  check('扣上限扣到位', applied === 30 && bag[def.id].cap === before - 30, `applied=${applied}`)
+
+  const restored = restoreCap(bag, def.id, 1000)
+  check(
+    '药剂修复不超过 ceiling（只修不增）',
+    restored === 30 && bag[def.id].cap === bag[def.id].ceiling,
+    `cap=${bag[def.id].cap} ceiling=${bag[def.id].ceiling}`,
+  )
+
+  check('上限已满时再用药无效', restoreCap(bag, def.id, 50) === 0)
+
+  changeCur(bag, def.id, -9999)
+  check('当前值不会跌破 0', bag[def.id].cur === 0)
+
+  damageCap(bag, def.id, 40)
+  const capAfterDamage = bag[def.id].cap
+  applyStage(bag, tables.attributes, 5)
+  check('阶段跃迁抬高 ceiling', bag[def.id].ceiling > c1, `${c1} → ${bag[def.id].ceiling}`)
+  check(
+    '阶段跃迁不自动补回已损失的上限',
+    bag[def.id].cap === capAfterDamage,
+    `${bag[def.id].cap} vs ${capAfterDamage}`,
+  )
+  check('跃迁后仍无不变式违反', invariantViolations(bag).length === 0, invariantViolations(bag).join('; '))
+}
+
+// ---------------------------------------------------------------- W2 · 品质双维度
+
+section('品质双维度（W2）')
+
+{
+  const cfg = tables.items.durability
+  check('完好度 0% 时战力乘数 = 下限', Math.abs(durabilityMultiplier(0, cfg) - cfg.combatMultiplierFloor) < 1e-9)
+  check('完好度 100% 时战力乘数 = 1', Math.abs(durabilityMultiplier(100, cfg) - 1) < 1e-9)
+  check('完好度 0% 不可用', isUsable(0, cfg) === false)
+  check('完好度 0% 仍可拆解', canScrap(0, { ...cfg, scrapWorksOnBroken: true }) === true)
+  check(
+    '战力按完好度折扣（乘法修正）',
+    Math.abs(itemPower(100, 50, cfg) - 100 * durabilityMultiplier(50, cfg)) < 1e-9,
+  )
+
+  const repaired = repairDurability(10, 100, cfg)
+  check('维修最高只到 pristine × repairMaxRatio', Math.abs(repaired - 100 * cfg.repairMaxRatio) < 1e-9, `${repaired}`)
+  check('维修不会超过上限值', repairDurability(10, 200, cfg) <= cfg.max)
+  check('磨损不会低于下限', degrade(cfg.min, cfg, 5) === cfg.min)
+}
+
+// ---------------------------------------------------------------- W2 · 零件与词条
+
+section('零件 / 词条（W2）')
+
+{
+  const mk = (id: string, rarity: string, slot: string, parts: Part[] = []): EquipItem => ({
+    id,
+    slot,
+    rarity,
+    durability: 50,
+    pristine: 100,
+    parts,
+  })
+
+  const src = mk('src', 'purple', 'primary', [
+    { id: 'p1', slot: 'primary', stat: 'combat', value: 10 },
+    { id: 'p2', slot: 'primary', stat: 'gather', value: 5 },
+  ])
+  const dst = mk('dst', 'blue', 'primary')
+
+  const res = transfer(src, 'p1', dst, tables.items)
+  check('移植成功', res.ok === true, res.reason)
+  check('源装备不再残留该零件（防复制）', res.source.parts.some((p) => p.id === 'p1') === false)
+  check('目标装备获得该零件', res.target.parts.some((p) => p.id === 'p1') === true)
+
+  const wrongSlot = mk('x', 'orange', 'torso')
+  check(
+    '槽位不匹配拒绝移植',
+    canAttach(wrongSlot, { id: 'p9', slot: 'primary', stat: 'combat', value: 1 }, tables.items).ok === false,
+  )
+
+  const full = mk('full', 'green', 'primary', [{ id: 'a', slot: 'primary', stat: 'combat', value: 1 }])
+  check(
+    '稀有度决定词条上限（绿装 1 条已满）',
+    canAttach(full, { id: 'b', slot: 'primary', stat: 'combat', value: 1 }, tables.items).ok === false,
+  )
+
+  const broken = mk('broken', 'blue', 'primary', [
+    { id: 'c', slot: 'primary', stat: 'combat', value: 1 },
+    { id: 'd', slot: 'primary', stat: 'gather', value: 1 },
+  ])
+  broken.durability = 0
+  const sc = scrap(broken, tables.items)
+  check('破损装备可拆出零件', Number.isFinite(sc.materials.parts) && Array.isArray(sc.parts))
+
+  const d = detach(src, 'p2')
+  check('拆下后原装备减少一条且返回该零件', d.item.parts.length === src.parts.length - 1 && d.part !== null)
+}
+
+// ---------------------------------------------------------------- W2 · 时间系统
+
+section('时间系统（W2）')
+
+{
+  check('现实 24 小时 = 24 游戏天', daysFromRealHours(24, tables.constants.time) === 24)
+  check('现实 1 小时 = 1 游戏天', daysFromRealHours(1, tables.constants.time) === 1)
+
+  const clock = createClock(tables.constants.time)
+  const d0 = clock.day
+  advanceClock(clock, 7)
+  check('推进 7 天后日期正确', clock.day === d0 + 7)
+  advanceClock(clock, 0.9)
+  check('不足一天不计', clock.day === d0 + 7)
+
+  const queue: DayEvent[] = []
+  for (let i = 1; i <= 7; i++) pushEvent(queue, { day: i, type: `e${i}` })
+
+  const { due, rest } = drainDue(queue, 5)
+  check('跨日推进不丢事件（到期 5 条）', due.length === 5, `实际 ${due.length}`)
+  check('未到期事件仍留在队列', rest.length === 2)
+  check('到期事件按时间有序', due.map((e) => e.type).join(',') === 'e1,e2,e3,e4,e5')
+
+  check('全部到期时一条不丢', drainDue(queue, 100).due.length === 7)
 }
 
 // ---------------------------------------------------------------- 汇总

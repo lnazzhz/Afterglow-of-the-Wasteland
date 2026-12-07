@@ -22,7 +22,17 @@ export interface OfflineCfg {
   decayUntilHours: number
   minFactor: number
   lossCap: number
+  /** 损失率下限（保证离线确实有风险） */
+  lossRateFloor: number
   defenseMitigationMax: number
+}
+
+export interface DefenseCfg {
+  note?: string
+  towerDivisor: number
+  towerCap: number
+  warehouseCap: number
+  warehouseWeight: number
 }
 
 export interface DifficultyCfg {
@@ -35,12 +45,22 @@ export interface DifficultyCfg {
 export interface SurvivalCfg {
   hungerPerDay: number
   thirstPerDay: number
+  /** 每日基础缓解量（W2 常量化：原为硬编码 -2） */
+  hungerReliefPerDay: number
   infectionPerPollutedDay: number
   radiationPerRadDay: number
   sanityPerDisaster: number
   recoverSanityPerRadioDay: number
+  /** 被动理智恢复占 recoverSanityPerRadioDay 的比例（W2 常量化：原为 0.2） */
+  sanityPassiveRecoverRatio: number
   hungerEfficiencyPenaltyPer10: number
   infectionHealPenaltyPer10: number
+  hungerPenaltyCap: number
+  infectionPenaltyCap: number
+  efficiencyFloor: number
+  startSanity: number
+  /** 防御减免对理智伤害的削弱系数 */
+  sanityDamageMitigationFactor: number
   radiationCapLossPer25: number
   sanityWarnThreshold: number
   sanityCrisisThreshold: number
@@ -55,6 +75,7 @@ export interface PopulationCfg {
   foodPerSurvivorPerDay: number
   waterPerSurvivorPerDay: number
   startPopulation: number
+  startMorale: number
   moraleDecayPerLoss: number
 }
 
@@ -80,6 +101,8 @@ export interface Constants {
   survival: SurvivalCfg
   power: PowerCfg
   population: PopulationCfg
+  defense: DefenseCfg
+  scavenge: { note?: string; bonusPerWorkshopLevel: number }
   axisProgress: AxisProgressCfg
 }
 
@@ -171,6 +194,105 @@ export interface LootTable {
   vocabulary: { affixCountByRarity: Record<string, number> }
 }
 
+// ---------------- attributes.json ----------------
+
+export interface AttributeDef {
+  id: string
+  name: string
+  baseCap: number
+  capGrowthPerStage: number
+  /** 初始当前值占 ceiling 的比例，0–1 */
+  startRatio: number
+  /** 战力权重，全体合计必须为 1 */
+  weight: number
+}
+
+export interface AttributesTable {
+  note?: string
+  attributes: AttributeDef[]
+  capScale: {
+    note?: string
+    /** 阶段 1–5 的上限倍率 */
+    stageMultiplier: number[]
+  }
+}
+
+// ---------------- items.json ----------------
+
+export interface DurabilityCfg {
+  min: number
+  max: number
+  /** 完好度 0% 时的战力乘数 */
+  combatMultiplierFloor: number
+  /** 维修最高只能到 pristine × 该比例（< 1） */
+  repairMaxRatio: number
+  degradePerBattle: number
+  /** 新掉落物品完好度的上界系数 */
+  startLootRatio: number
+}
+
+export interface MedicineDef {
+  id: string
+  name: string
+  /** 修复哪个属性的 cap */
+  restores: string
+  /** 每次修复多少 cap */
+  capRestore: number
+  note?: string
+}
+
+export interface PartsCfg {
+  note?: string
+  maxAffixesByRarity: Record<string, number>
+  transferCostRatio: number
+  scrapYieldRatio: number
+  scrapWorksOnBroken: boolean
+}
+
+export interface VariantsCfg {
+  note?: string
+  list: string[]
+  display: Record<string, string>
+  slotCount: number
+  setBonusMultiplier: number
+}
+
+export interface ItemsTable {
+  note?: string
+  durability: DurabilityCfg
+  slots: string[]
+  slotsDisplay: Record<string, string>
+  variants: VariantsCfg
+  medicines: MedicineDef[]
+  parts: PartsCfg
+}
+
+// ---------------- disasters.json ----------------
+
+export interface DisasterEffect {
+  resource?: string
+  /** 掉落比例（占当前库存），0–1 */
+  ratio?: number
+  sanity?: number
+  population?: number
+}
+
+export interface DisasterDef {
+  id: string
+  name: string
+  /** 主要防御手段（设施 id） */
+  mitigatedBy: string
+  effect: DisasterEffect
+  /** 该档专属灾变教的机制（仅专属条目有） */
+  teaches?: string
+}
+
+export interface DisastersTable {
+  note?: string
+  shared: DisasterDef[]
+  exclusive: Record<DifficultyId, DisasterDef>
+}
+
 // ---------------- 聚合 ----------------
 
 export interface Tables {
@@ -179,6 +301,9 @@ export interface Tables {
   facilities: FacilitiesTable
   axes: AxesTable
   loot: LootTable
+  attributes: AttributesTable
+  items: ItemsTable
+  disasters: DisastersTable
 }
 
 // ---------------- 运行时状态 ----------------

@@ -1,8 +1,9 @@
-# 废土（暂名）
+# 废土余晖 · Afterglow of the Wasteland
 
 废土题材文字放置游戏。玩家从一个捡钢管的独行者，长成一座聚落的领袖，最后带队走进外星人留下的旧世核心。
 
-> 当前阶段：**门 1a（骨架与模拟器）已完成 W1**
+> 当前阶段：**门 1a · W1 已完成（骨架与模拟器），W2 进行中（底座）**
+> 仓库：https://github.com/lnazzhz/Afterglow-of-the-Wasteland
 
 ---
 

@@ -39,7 +39,7 @@ export function gainFactor(hours: number, capHours: number, cfg: OfflineCfg): nu
  */
 export function lossRate(defenseMitigation: number, cfg: OfflineCfg): number {
   const raw = cfg.lossCap * (1 - Math.max(0, Math.min(1, defenseMitigation)))
-  const lower = Math.min(0.1, cfg.lossCap)
+  const lower = Math.min(cfg.lossRateFloor, cfg.lossCap)
   return Math.max(lower, Math.min(cfg.lossCap, raw))
 }
 

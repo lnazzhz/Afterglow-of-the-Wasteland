@@ -1,0 +1,49 @@
+{
+  "note": "属性系统（W2）。每个属性有 cap（上限）与 cur（当前值），以及 ceiling（阶段自然上限）。规则：死亡扣 cap；药剂把 cap 修回，但不得超过 ceiling；cur 永远夹在 [0, cap]。",
+  "attributes": [
+    {
+      "id": "health",
+      "name": "生命",
+      "baseCap": 100,
+      "capGrowthPerStage": 25,
+      "startRatio": 1.0,
+      "weight": 0.35
+    },
+    {
+      "id": "stamina",
+      "name": "体力",
+      "baseCap": 100,
+      "capGrowthPerStage": 20,
+      "startRatio": 1.0,
+      "weight": 0.15
+    },
+    {
+      "id": "combat",
+      "name": "战力",
+      "baseCap": 100,
+      "capGrowthPerStage": 30,
+      "startRatio": 1.0,
+      "weight": 0.3
+    },
+    {
+      "id": "gather",
+      "name": "采集效率",
+      "baseCap": 100,
+      "capGrowthPerStage": 15,
+      "startRatio": 1.0,
+      "weight": 0.1
+    },
+    {
+      "id": "sanity",
+      "name": "理智",
+      "baseCap": 100,
+      "capGrowthPerStage": 10,
+      "startRatio": 1.0,
+      "weight": 0.1
+    }
+  ],
+  "capScale": {
+    "note": "阶段 1–5 的 ceiling 倍率，作用于 capGrowthPerStage",
+    "stageMultiplier": [1.0, 1.35, 1.8, 2.4, 3.2]
+  }
+}

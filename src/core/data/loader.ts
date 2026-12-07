@@ -41,6 +41,9 @@ export function loadTables(src: TableSources, baseDir = 'assets/data'): LoadResu
     facilities: readJson(src, join('facilities')),
     axes: readJson(src, join('axes')),
     loot: readJson(src, join('loot')),
+    attributes: readJson(src, join('attributes')),
+    items: readJson(src, join('items')),
+    disasters: readJson(src, join('disasters')),
   }
 
   return { tables, issues: validateTables(tables) }

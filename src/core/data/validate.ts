@@ -214,6 +214,129 @@ export function validateTables(t: Tables): Issue[] {
     }
   }
 
+  // ---------- disasters（W2 外置） ----------
+  if (!t.disasters || !Array.isArray(t.disasters.shared)) {
+    add('disasters', 'shared', '缺失或不是数组')
+  } else {
+    const dIds = new Set<string>()
+    if (t.disasters.shared.length !== 8) {
+      add('disasters', 'shared.length', `期望 8 种共享灾变，实际 ${t.disasters.shared.length}`)
+    }
+    for (const d of t.disasters.shared) {
+      const p = `shared.${d.id || '(no-id)'}`
+      if (!d.id) add('disasters', 'shared[].id', '不能为空')
+      if (dIds.has(d.id)) add('disasters', p, 'id 重复')
+      dIds.add(d.id)
+      if (!d.name) add('disasters', `${p}.name`, '不能为空')
+      if (!facIds.has(d.mitigatedBy)) add('disasters', `${p}.mitigatedBy`, '引用了不存在的设施')
+      const eff = d.effect ?? {}
+      if (eff.resource && !resIds.has(eff.resource)) add('disasters', `${p}.effect.resource`, '引用了不存在的资源')
+      if (eff.ratio !== undefined && (!isFiniteNumber(eff.ratio) || eff.ratio < 0 || eff.ratio > 1)) {
+        add('disasters', `${p}.effect.ratio`, '必须在 [0,1]')
+      }
+    }
+    for (const mode of DIFFICULTIES) {
+      const ex = t.disasters.exclusive?.[mode]
+      if (!ex) {
+        add('disasters', `exclusive.${mode}`, '缺失该难度的专属灾变')
+        continue
+      }
+      if (!ex.name) add('disasters', `exclusive.${mode}.name`, '不能为空')
+      if (dIds.has(ex.id)) add('disasters', `exclusive.${mode}.id`, `与共享灾变 id 冲突：${ex.id}`)
+      if (!facIds.has(ex.mitigatedBy)) add('disasters', `exclusive.${mode}.mitigatedBy`, '引用了不存在的设施')
+    }
+  }
+
+  // ---------- attributes（W2） ----------
+  const attrIds = new Set<string>()
+  if (!t.attributes || !Array.isArray(t.attributes.attributes)) {
+    add('attributes', 'attributes', '缺失或不是数组')
+  } else {
+    for (const a of t.attributes.attributes) {
+      const p = `attributes.${a.id || '(no-id)'}`
+      if (!a.id) add('attributes', 'attributes[].id', '不能为空')
+      if (attrIds.has(a.id)) add('attributes', p, 'id 重复')
+      attrIds.add(a.id)
+      if (!a.name) add('attributes', `${p}.name`, '不能为空')
+      if (!isFiniteNumber(a.baseCap) || a.baseCap <= 0) add('attributes', `${p}.baseCap`, '必须 > 0')
+      if (!isFiniteNumber(a.capGrowthPerStage) || a.capGrowthPerStage < 0) add('attributes', `${p}.capGrowthPerStage`, '必须 >= 0')
+      if (!isFiniteNumber(a.startRatio) || a.startRatio < 0 || a.startRatio > 1) add('attributes', `${p}.startRatio`, '必须在 [0,1]')
+      if (!isFiniteNumber(a.weight) || a.weight < 0) add('attributes', `${p}.weight`, '必须 >= 0')
+    }
+    const wsum = t.attributes.attributes.reduce((s, a) => s + (isFiniteNumber(a.weight) ? a.weight : 0), 0)
+    if (Math.abs(wsum - 1) > 0.01) add('attributes', 'attributes[].weight', `权重合计必须为 1，实际 ${wsum.toFixed(3)}`)
+
+    const m = t.attributes.capScale?.stageMultiplier
+    if (!Array.isArray(m) || m.length !== 5) {
+      add('attributes', 'capScale.stageMultiplier', '长度必须为 5（对应五个阶段）')
+    } else {
+      for (let i = 0; i < m.length; i++) {
+        if (!isFiniteNumber(m[i]) || m[i] <= 0) add('attributes', `capScale.stageMultiplier[${i}]`, '必须 > 0')
+        if (i > 0 && isFiniteNumber(m[i]) && isFiniteNumber(m[i - 1]) && m[i] < m[i - 1]) {
+          add('attributes', `capScale.stageMultiplier[${i}]`, '必须随阶段递增')
+        }
+      }
+    }
+  }
+
+  // ---------- items（W2） ----------
+  if (!t.items || !t.items.durability) {
+    add('items', '', '缺失或缺少 durability 段')
+  } else {
+    const d = t.items.durability
+    if (!isFiniteNumber(d.min) || d.min < 0) add('items', 'durability.min', '必须 >= 0')
+    if (!isFiniteNumber(d.max) || d.max <= d.min) add('items', 'durability.max', '必须大于 min')
+    if (!isFiniteNumber(d.combatMultiplierFloor) || d.combatMultiplierFloor <= 0 || d.combatMultiplierFloor > 1) {
+      add('items', 'durability.combatMultiplierFloor', '必须在 (0,1]')
+    }
+    if (!isFiniteNumber(d.repairMaxRatio) || d.repairMaxRatio <= 0 || d.repairMaxRatio >= 1) {
+      add('items', 'durability.repairMaxRatio', '必须在 (0,1) 内 —— 完好度不允许修回 100%')
+    }
+    if (!isFiniteNumber(d.degradePerBattle) || d.degradePerBattle <= 0) add('items', 'durability.degradePerBattle', '必须 > 0')
+
+    if (!Array.isArray(t.items.slots) || t.items.slots.length !== 8) {
+      add('items', 'slots', `必须为 8 个装备槽，实际 ${t.items.slots?.length ?? 0}`)
+    } else {
+      for (const s of t.items.slots) {
+        if (!t.items.slotsDisplay?.[s]) add('items', `slotsDisplay.${s}`, '缺少显示名')
+      }
+    }
+
+    if (!t.items.variants || t.items.variants.slotCount !== 2) {
+      add('items', 'variants.slotCount', '变异槽数量必须为 2（C1 定案）')
+    } else {
+      if (t.items.variants.list.length !== 2) add('items', 'variants.list', '必须有两条变异路线（A9 定案）')
+      if (!isFiniteNumber(t.items.variants.setBonusMultiplier) || t.items.variants.setBonusMultiplier < 1) {
+        add('items', 'variants.setBonusMultiplier', '必须 >= 1')
+      }
+    }
+
+    if (!Array.isArray(t.items.medicines) || t.items.medicines.length === 0) {
+      add('items', 'medicines', '必须至少一种药品')
+    } else {
+      for (const med of t.items.medicines) {
+        if (!med.id) add('items', 'medicines[].id', '不能为空')
+        if (!attrIds.has(med.restores)) add('items', `medicines.${med.id}.restores`, '引用了不存在的属性')
+        if (!isFiniteNumber(med.capRestore) || med.capRestore <= 0) add('items', `medicines.${med.id}.capRestore`, '必须 > 0')
+      }
+    }
+
+    const parts = t.items.parts
+    if (!parts) {
+      add('items', 'parts', '缺失')
+    } else {
+      const rarityIds = (t.loot?.rarities ?? []).map((r) => r.id)
+      for (const rid of rarityIds) {
+        if (!isFiniteNumber(parts.maxAffixesByRarity?.[rid])) {
+          add('items', `parts.maxAffixesByRarity.${rid}`, '缺少该稀有度的词条上限')
+        }
+      }
+      if (!isFiniteNumber(parts.scrapYieldRatio) || parts.scrapYieldRatio < 0 || parts.scrapYieldRatio > 1) {
+        add('items', 'parts.scrapYieldRatio', '必须在 [0,1]')
+      }
+    }
+  }
+
   return issues
 }
 

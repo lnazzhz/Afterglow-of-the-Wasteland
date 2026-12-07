@@ -1,0 +1,43 @@
+{
+  "note": "灾变表（W2 外置）：8 种共享 + 4 档专属。每档专属各教一种新玩法（00-立项定案 7.5）。损失由 defense 减免后计算，见 constants.json 的 defense 段。",
+  "shared": [
+    { "id": "sandstorm", "name": "沙暴", "mitigatedBy": "warehouse", "effect": { "resource": "food", "ratio": 0.08 } },
+    { "id": "rad_rain", "name": "辐射雨", "mitigatedBy": "water", "effect": { "resource": "water", "ratio": 0.1 } },
+    { "id": "horde", "name": "尸潮", "mitigatedBy": "tower", "effect": { "resource": "parts", "ratio": 0.07, "sanity": 6 } },
+    { "id": "raiders", "name": "掠夺者袭击", "mitigatedBy": "tower", "effect": { "resource": "metal", "ratio": 0.1 } },
+    { "id": "alien_patrol", "name": "外星巡逻", "mitigatedBy": "tower", "effect": { "resource": "electronics", "ratio": 0.15 } },
+    { "id": "climate", "name": "气候异常", "mitigatedBy": "power", "effect": { "resource": "fuel", "ratio": 0.12, "sanity": 4 } },
+    { "id": "aquifer", "name": "地下水枯竭", "mitigatedBy": "water", "effect": { "resource": "water", "ratio": 0.2 } },
+    { "id": "desertion", "name": "幸存者叛逃", "mitigatedBy": "recruiter", "effect": { "population": 1, "sanity": 3 } }
+  ],
+  "exclusive": {
+    "easy": {
+      "id": "neighbor_quarrel",
+      "name": "邻里纠纷",
+      "mitigatedBy": "recruiter",
+      "effect": {},
+      "teaches": "掉士气但不掉物资 —— 教玩家理解士气系统"
+    },
+    "standard": {
+      "id": "convoy_lost",
+      "name": "补给车队失联",
+      "mitigatedBy": "tower",
+      "effect": { "resource": "fuel", "ratio": 0.1 },
+      "teaches": "选择型事件 —— 教玩家做取舍"
+    },
+    "advanced": {
+      "id": "signal_tower",
+      "name": "信号塔启动",
+      "mitigatedBy": "tower",
+      "effect": { "resource": "parts", "ratio": 0.15, "sanity": 8 },
+      "teaches": "主动出击拆塔 —— 教玩家打主动仗"
+    },
+    "wasteland": {
+      "id": "silent_tide",
+      "name": "静默潮",
+      "mitigatedBy": "tower",
+      "effect": { "resource": "food", "ratio": 0.25, "sanity": 12 },
+      "teaches": "必有大损失 —— 教玩家认命"
+    }
+  }
+}

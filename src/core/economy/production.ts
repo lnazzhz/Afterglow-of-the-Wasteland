@@ -18,6 +18,8 @@ export interface DayReport {
   produced: Record<string, number>
   consumed: Record<string, number>
   efficiency: number
+  /** 感染对治疗效率的影响（W2 起单独暴露，不再混进生产效率） */
+  healEfficiency: number
   disaster: DisasterEvent | null
   lossRate: number
   warnings: string[]
@@ -46,8 +48,8 @@ export function createInitialState(tables: Tables): GameState {
     resources,
     facilityLevels,
     population: tables.constants.population.startPopulation,
-    morale: 68,
-    sanity: 100,
+    morale: tables.constants.population.startMorale,
+    sanity: tables.constants.survival.startSanity,
     hunger: 0,
     infection: 0,
     radiation: 0,
@@ -74,9 +76,17 @@ export function computeDay(
   const warnings: string[] = []
 
   // ---------- 生存卡点带来的效率修正 ----------
-  const hungerPenalty = Math.min(0.6, (state.hunger / 10) * c.survival.hungerEfficiencyPenaltyPer10)
-  const infectionPenalty = Math.min(0.5, (state.infection / 10) * c.survival.infectionHealPenaltyPer10)
-  const efficiency = clamp(1 - hungerPenalty, 0.3, 1)
+  // 所有上限与下限都来自 constants.json，代码里不留魔法数字（W2 常量化）
+  const hungerPenalty = Math.min(
+    c.survival.hungerPenaltyCap,
+    (state.hunger / 10) * c.survival.hungerEfficiencyPenaltyPer10,
+  )
+  const infectionPenalty = Math.min(
+    c.survival.infectionPenaltyCap,
+    (state.infection / 10) * c.survival.infectionHealPenaltyPer10,
+  )
+  const efficiency = clamp(1 - hungerPenalty, c.survival.efficiencyFloor, 1)
+  const healEfficiency = clamp(1 - infectionPenalty, c.survival.efficiencyFloor, 1)
 
   // ---------- 电力 ----------
   let powerDemand = 0
@@ -109,7 +119,7 @@ export function computeDay(
   }
 
   const workshopLv = state.facilityLevels['workshop'] ?? 0
-  const scavengeBonus = 1 + workshopLv * 0.05
+  const scavengeBonus = 1 + workshopLv * c.scavenge.bonusPerWorkshopLevel
 
   const waterOut = (state.facilityLevels['water'] ?? 0) * perLevelOf(tables, 'water') * powerEfficiency * efficiency
   if (waterOut > 0) push('water', waterOut)
@@ -162,10 +172,10 @@ export function computeDay(
   }
 
   // ---------- 五条卡点 ----------
-  state.hunger = clamp(state.hunger + c.survival.hungerPerDay - 2, 0, 100) // -2 表示每日基础缓解
+  state.hunger = clamp(state.hunger + c.survival.hungerPerDay - c.survival.hungerReliefPerDay, 0, 100)
   state.infection = clamp(state.infection, 0, 100)
   state.radiation = clamp(state.radiation, 0, 100)
-  state.sanity = clamp(state.sanity + c.survival.recoverSanityPerRadioDay * 0.2, 0, 100)
+  state.sanity = clamp(state.sanity + c.survival.recoverSanityPerRadioDay * c.survival.sanityPassiveRecoverRatio, 0, 100)
 
   // ---------- 灾变 ----------
   const disaster = rollDisaster(state.day, mode, tables, rng, bigDisasterActive)
@@ -184,7 +194,13 @@ export function computeDay(
       state.resources[eff.resource] = clamp(cur - lost, 0, capacityOf(eff.resource))
       lossRate = eff.ratio * scaled
     }
-    if (eff.sanity) state.sanity = clamp(state.sanity - eff.sanity * (1 - mitigation * 0.5), 0, 100)
+    if (eff.sanity) {
+      state.sanity = clamp(
+        state.sanity - eff.sanity * (1 - mitigation * c.survival.sanityDamageMitigationFactor),
+        0,
+        c.survival.startSanity,
+      )
+    }
     if (eff.population) state.population = Math.max(1, state.population - eff.population)
   }
 
@@ -215,6 +231,7 @@ export function computeDay(
     produced,
     consumed,
     efficiency,
+    healEfficiency,
     disaster,
     lossRate,
     warnings,

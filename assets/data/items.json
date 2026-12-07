@@ -1,0 +1,52 @@
+{
+  "note": "装备、药品与零件（W2）。品质双维度：完好度（0–100%，连续）× 稀有度（白绿蓝紫橙，离散）。完好度作为乘法修正作用在战力上，且不可修复到 100%。",
+  "durability": {
+    "min": 0,
+    "max": 100,
+    "combatMultiplierFloor": 0.4,
+    "repairMaxRatio": 0.95,
+    "degradePerBattle": 2,
+    "startLootRatio": 0.55
+  },
+  "slots": [
+    "head",
+    "torso",
+    "hands",
+    "primary",
+    "secondary",
+    "accessory",
+    "tool",
+    "pack"
+  ],
+  "slotsDisplay": {
+    "head": "头部",
+    "torso": "躯干",
+    "hands": "手部",
+    "primary": "主武器",
+    "secondary": "副武器",
+    "accessory": "配件",
+    "tool": "工具",
+    "pack": "背囊"
+  },
+  "variants": {
+    "note": "变异双槽：可混搭，同系集满触发套装加成",
+    "list": ["pollution", "radiation"],
+    "display": { "pollution": "污染系", "radiation": "辐射系" },
+    "slotCount": 2,
+    "setBonusMultiplier": 1.4
+  },
+  "medicines": [
+    { "id": "med_health", "name": "医疗包", "restores": "health", "capRestore": 5, "note": "修上限，不增加上限" },
+    { "id": "med_stamina", "name": "营养膏", "restores": "stamina", "capRestore": 4 },
+    { "id": "med_combat", "name": "战斗兴奋剂", "restores": "combat", "capRestore": 3 },
+    { "id": "med_gather", "name": "提神剂", "restores": "gather", "capRestore": 3 },
+    { "id": "med_sanity", "name": "镇静剂", "restores": "sanity", "capRestore": 4 }
+  ],
+  "parts": {
+    "note": "零件/词条模型：移植后原装备不得残留属性（防复制）",
+    "maxAffixesByRarity": { "white": 0, "green": 1, "blue": 2, "purple": 3, "orange": 4 },
+    "transferCostRatio": 0.25,
+    "scrapYieldRatio": 0.3,
+    "scrapWorksOnBroken": true
+  }
+}

@@ -16,7 +16,16 @@
     "decayUntilHours": 24,
     "minFactor": 0.6,
     "lossCap": 0.3,
+    "lossRateFloor": 0.1,
     "defenseMitigationMax": 0.7
+  },
+
+  "defense": {
+    "note": "防御减免公式参数（W2 外置：原本硬编码在 disaster.ts）",
+    "towerDivisor": 100,
+    "towerCap": 0.6,
+    "warehouseCap": 0.3,
+    "warehouseWeight": 0.5
   },
 
   "difficulty": {
@@ -49,12 +58,19 @@
   "survival": {
     "hungerPerDay": 6,
     "thirstPerDay": 8,
+    "hungerReliefPerDay": 2,
     "infectionPerPollutedDay": 3,
     "radiationPerRadDay": 5,
     "sanityPerDisaster": 8,
     "recoverSanityPerRadioDay": 4,
+    "sanityPassiveRecoverRatio": 0.2,
     "hungerEfficiencyPenaltyPer10": 0.12,
     "infectionHealPenaltyPer10": 0.15,
+    "hungerPenaltyCap": 0.6,
+    "infectionPenaltyCap": 0.5,
+    "efficiencyFloor": 0.3,
+    "startSanity": 100,
+    "sanityDamageMitigationFactor": 0.5,
     "radiationCapLossPer25": 0.05,
     "sanityWarnThreshold": 30,
     "sanityCrisisThreshold": 15
@@ -69,7 +85,13 @@
     "foodPerSurvivorPerDay": 2,
     "waterPerSurvivorPerDay": 2,
     "startPopulation": 1,
+    "startMorale": 68,
     "moraleDecayPerLoss": 5
+  },
+
+  "scavenge": {
+    "note": "拾荒加成（W2 常量化：原本硬编码在 production.ts 里）",
+    "bonusPerWorkshopLevel": 0.05
   },
 
   "axisProgress": {
