@@ -1,0 +1,86 @@
+{
+  "version": "0.1.0-w1-placeholder",
+  "note": "W1 结构骨架。所有数值均为占位，非平衡结果。最终值由 sim/ 模拟器反推后回填（见 design/balance/数值骨架-v0.md 第 10 节 TBD 清单）。",
+
+  "time": {
+    "realHoursPerGameDay": 1,
+    "startDay": 1,
+    "endgameTargetGameDays": 1440,
+    "note": "endgameTargetGameDays：一周目从开档到打穿旧世核心的目标游戏天数。现实 60 天 × 24 = 1440。三轴阈值由此天数反推（见 sim/runner.ts --calibrate）。"
+  },
+
+  "offline": {
+    "baseCapHours": 8,
+    "maxCapHours": 24,
+    "fullRateHours": 8,
+    "decayUntilHours": 24,
+    "minFactor": 0.6,
+    "lossCap": 0.3,
+    "defenseMitigationMax": 0.7
+  },
+
+  "difficulty": {
+    "easy": {
+      "bigDisasterEveryDays": 5,
+      "smallDisasterChance": 0.1,
+      "lossCap": 0.3,
+      "deathRule": "temporary_attribute_drop"
+    },
+    "standard": {
+      "bigDisasterEveryDays": 3,
+      "smallDisasterChance": 0.15,
+      "lossCap": 0.3,
+      "deathRule": "cap_loss_restorable_by_medicine"
+    },
+    "advanced": {
+      "bigDisasterEveryDays": 3,
+      "smallDisasterChance": 0.3,
+      "lossCap": 0.3,
+      "deathRule": "permanent_cap_loss_with_debuff"
+    },
+    "wasteland": {
+      "bigDisasterEveryDays": 2,
+      "smallDisasterChance": 0.3,
+      "lossCap": 0.3,
+      "deathRule": "permadeath_delete_save"
+    }
+  },
+
+  "survival": {
+    "hungerPerDay": 6,
+    "thirstPerDay": 8,
+    "infectionPerPollutedDay": 3,
+    "radiationPerRadDay": 5,
+    "sanityPerDisaster": 8,
+    "recoverSanityPerRadioDay": 4,
+    "hungerEfficiencyPenaltyPer10": 0.12,
+    "infectionHealPenaltyPer10": 0.15,
+    "radiationCapLossPer25": 0.05,
+    "sanityWarnThreshold": 30,
+    "sanityCrisisThreshold": 15
+  },
+
+  "power": {
+    "fuelPerPowerUnit": 0.05,
+    "underSupplyEfficiencyFloor": 0.35
+  },
+
+  "population": {
+    "foodPerSurvivorPerDay": 2,
+    "waterPerSurvivorPerDay": 2,
+    "startPopulation": 1,
+    "moraleDecayPerLoss": 5
+  },
+
+  "axisProgress": {
+    "note": "占位：三轴每日进度增量来源。基地轴用『设施等级 × 人口系数』避免等级封顶后进度停滞（v0.2 改动）。",
+    "survivalPerProductiveDay": 1.2,
+    "survivalPerDisasterHandled": 2,
+    "basePerFacilityLevel": 0.05,
+    "basePerSurvivor": 0.15,
+    "basePopCoupling": 0.08,
+    "basePerDisasterHandled": 0.6,
+    "explorePerScoutDay": 1.4,
+    "explorePerRegionCleared": 6
+  }
+}

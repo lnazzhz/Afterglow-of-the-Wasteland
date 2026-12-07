@@ -1,0 +1,21 @@
+{
+  "note": "掉落窗口：按区域深度设定稀有度分布（百分比，合计 100）。v0.2 改动：由『权重×系数^下标』的幂函数改为显式的五深度分布表 —— 原模型在深度 3 就把传说放大到 3.65%（目标 1.5%），中期会掉一地橙装。显式表让设计意图可见、可校验。",
+  "rarities": [
+    { "id": "white", "name": "普通", "weight": 60 },
+    { "id": "green", "name": "精良", "weight": 25 },
+    { "id": "blue", "name": "稀有", "weight": 10 },
+    { "id": "purple", "name": "史诗", "weight": 4 },
+    { "id": "orange", "name": "传说", "weight": 1 }
+  ],
+  "distributions": {
+    "1": { "white": 70, "green": 22, "blue": 6, "purple": 1.5, "orange": 0.5 },
+    "2": { "white": 60, "green": 27, "blue": 9.5, "purple": 2.8, "orange": 0.7 },
+    "3": { "white": 52, "green": 28, "blue": 13, "purple": 5.5, "orange": 1.5 },
+    "4": { "white": 42, "green": 29, "blue": 17, "purple": 9, "orange": 3 },
+    "5": { "white": 30, "green": 29, "blue": 21, "purple": 14, "orange": 6 }
+  },
+  "monotonicRule": "white 随深度不增；green/blue/purple/orange 随深度不减（校验器强制）",
+  "vocabulary": {
+    "affixCountByRarity": { "white": 0, "green": 1, "blue": 2, "purple": 3, "orange": 4 }
+  }
+}

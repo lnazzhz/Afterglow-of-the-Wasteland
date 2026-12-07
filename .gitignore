@@ -1,0 +1,59 @@
+# ---------- 依赖 ----------
+node_modules/
+.pnpm-store/
+
+# ---------- 构建产物 ----------
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ---------- 编辑器与系统 ----------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 日志 ----------
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ---------- 环境与凭据（绝不入库） ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- 素材二进制（H3 定案：美术全部重做，现有素材不入库） ----------
+# 规则：assets/data 是数值与内容表，必须入库；
+# 其余素材目录只放占位说明，二进制一律忽略。
+assets/audio/
+assets/art/
+assets/vfx/
+assets/shaders/
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.psd
+*.blend
+*.fbx
+*.glb
+
+# ---------- 模拟器本地输出 ----------
+sim/out/
+sim/.tmp/
+sim/baselines/local-*
+
+# ---------- 临时文件 ----------
+*.tmp
+*.bak
+*.swp

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 B · 单列卡片流 — 废土放置 UI 对比</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">废土 · 第 47 天</span>
+  <span class="badge">标准模式</span>
+  <span class="spacer"></span>
+  <span class="badge">原型 B · 单列</span>
+</header>
+
+<main class="layout-b">
+
+  <div class="sticky-head">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="badge">理智 71</span>
+      <span class="badge">士气 68</span>
+      <span class="badge danger">创伤 ×1</span>
+      <span class="badge warn">离线 8h/24h</span>
+      <span class="spacer"></span>
+      <span class="badge">🔊 锈声</span>
+    </div>
+  </div>
+
+  <!-- 三轴：竖向紧凑卡片 -->
+  <div class="panel">
+    <div class="panel-title"><i class="tick"></i>三条轴</div>
+
+    <div class="axis">
+      <div class="axis-head"><span class="axis-name">生存适应</span><span class="axis-lv">拾荒客 <span class="of">/ 5</span></span></div>
+      <div class="bar"><i style="width:62%"></i></div>
+      <div class="axis-next">还差：<b>工坊 3 级</b> · <b>抗辐射药 ×2</b></div>
+    </div>
+
+    <div class="axis">
+      <div class="axis-head"><span class="axis-name">基地建设</span><span class="axis-lv">据点 <span class="of">/ 5</span></span></div>
+      <div class="bar amber"><i style="width:41%"></i></div>
+      <div class="axis-next">还差：<b>人口 20（现 11）</b> · <b>发电站 4 级</b></div>
+    </div>
+
+    <div class="axis">
+      <div class="axis-head"><span class="axis-name">野外探索</span><span class="axis-lv">城区 <span class="of">/ 5</span></span></div>
+      <div class="bar cyan"><i style="width:78%"></i></div>
+      <div class="axis-next">还差：<b>情报 ×2</b> · <b>战力 420（现 388）</b></div>
+    </div>
+  </div>
+
+  <!-- 个人状态 -->
+  <div class="panel">
+    <div class="panel-title"><i class="tick"></i>个人状态</div>
+    <div class="vitals">
+      <div class="vital"><div class="vital-head"><span>生命</span><b>84/100</b></div><div class="bar red"><i style="width:84%"></i></div></div>
+      <div class="vital"><div class="vital-head"><span>理智</span><b>71/100</b></div><div class="bar"><i style="width:71%"></i></div></div>
+      <div class="vital"><div class="vital-head"><span>饥渴</span><b>12%</b></div><div class="bar amber"><i style="width:12%"></i></div></div>
+      <div class="vital"><div class="vital-head"><span>感染</span><b>8%</b></div><div class="bar amber"><i style="width:8%"></i></div></div>
+      <div class="vital"><div class="vital-head"><span>辐射</span><b>23%</b></div><div class="bar red"><i style="width:23%"></i></div></div>
+      <div class="vital"><div class="vital-head"><span>战力</span><b>388</b></div><div class="bar cyan"><i style="width:72%"></i></div></div>
+    </div>
+  </div>
+
+  <!-- 事件流 -->
+  <div class="panel">
+    <div class="panel-title"><i class="tick"></i>事件流</div>
+    <div class="log">
+      <div class="log-item radio-1">
+        <div class="meta"><span>第 47 天 06:12</span><span class="tag g">锈声电台</span></div>
+        <div class="body">「早安，废土。今日辐射浓度适中，刚好能腌咸菜。」——老独眼</div>
+      </div>
+      <div class="log-item expedition">
+        <div class="meta"><span>第 46 天 20:00</span><span class="tag m">远征</span></div>
+        <div class="body">远征队 3 人前往「旧车库」，预计第 48 天返回。</div>
+      </div>
+      <div class="log-item battle">
+        <div class="meta"><span>第 46 天 22:10</span><span class="tag a">战报</span></div>
+        <div class="body">变异犬 ×3 袭击，3 回合击退，左臂受创。</div>
+      </div>
+      <div class="log-item disaster">
+        <div class="meta"><span>第 45 天 18:30</span><span class="tag r">灾变</span></div>
+        <div class="body">辐射雨 2 天：净水 −40%，感染累积 +50%。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 资源 -->
+  <div class="panel">
+    <div class="panel-title"><i class="tick"></i>资源</div>
+    <div class="res-grid">
+      <div class="res"><span>食物</span><span>128</span></div>
+      <div class="res"><span>水</span><span>96</span></div>
+      <div class="res"><span>金属</span><span>74</span></div>
+      <div class="res"><span>零件</span><span>51</span></div>
+      <div class="res low"><span>药品</span><span>9</span></div>
+      <div class="res"><span>燃料</span><span>33</span></div>
+      <div class="res"><span>布料</span><span>22</span></div>
+      <div class="res low"><span>电子件</span><span>7</span></div>
+      <div class="res"><span>化学品</span><span>14</span></div>
+    </div>
+    <div class="res-grid" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="res currency"><span>瓶盖</span><span>340</span></div>
+      <div class="res"><span>电力</span><span>18/25</span></div>
+    </div>
+  </div>
+
+  <!-- 设施 -->
+  <div class="panel">
+    <div class="panel-title"><i class="tick"></i>设施 · 9 座</div>
+    <div class="fac"><span class="fac-name">发电站</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">净水站</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">农田</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">工坊</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">医疗站</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">哨塔</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">仓库</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">招募所</span><span class="pips"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="fac"><span class="fac-name">无线电台</span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+  </div>
+
+  <div class="proto-note">
+    <b>原型 B · 单列卡片流</b>：所有内容垂直堆叠，桌面上靠窄栏居中（移动端天然适配）。
+    优点：任何设备都不会挤、实现最省、滑动即浏览；缺点：<b>看不到全局</b>，玩家要一直往下滑才能比较资源与设施。
+  </div>
+
+</main>
+
+</body>
+</html>

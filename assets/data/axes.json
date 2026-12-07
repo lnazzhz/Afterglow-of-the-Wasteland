@@ -1,0 +1,50 @@
+{
+  "note": "三条轴各 5 段。threshold 是累计进度点数，由 constants.json 的 axisProgress 段产生。v0.2：阈值不再拍脑袋，改为由 sim/runner.ts --calibrate 反推——目标函数是「第 1440 天（现实 60 天）三轴同时到达第 5 段」。改动速率参数后必须重跑校准。取整方式为 floor（round 会把阈值抬到当天进度之上）。",
+  "calibration": {
+    "targetGameDays": 1440,
+    "targetRealDays": 60,
+    "ratios": [0, 0.15, 0.35, 0.6, 1],
+    "simulatedProgressAtTarget": {
+      "survival": 2997.6,
+      "base": 2072.9,
+      "explore": 2016.0
+    },
+    "calibratedAt": "seed 1234 / standard / 1440 天 / floor 取整",
+    "note": "换 seed 或改任意 axisProgress 参数后，阈值需要重新校准"
+  },
+  "axes": [
+    {
+      "id": "survival",
+      "name": "生存适应",
+      "stages": [
+        { "id": 1, "name": "适应者", "threshold": 0 },
+        { "id": 2, "name": "拾荒客", "threshold": 449 },
+        { "id": 3, "name": "老练幸存者", "threshold": 1049 },
+        { "id": 4, "name": "荒原游侠", "threshold": 1798 },
+        { "id": 5, "name": "传说幸存者", "threshold": 2997 }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "基地建设",
+      "stages": [
+        { "id": 1, "name": "营地", "threshold": 0 },
+        { "id": 2, "name": "据点", "threshold": 310 },
+        { "id": 3, "name": "聚落", "threshold": 725 },
+        { "id": 4, "name": "堡垒", "threshold": 1243 },
+        { "id": 5, "name": "火种", "threshold": 2072 }
+      ]
+    },
+    {
+      "id": "explore",
+      "name": "野外探索",
+      "stages": [
+        { "id": 1, "name": "近郊", "threshold": 0 },
+        { "id": 2, "name": "城区", "threshold": 302 },
+        { "id": 3, "name": "工业带", "threshold": 705 },
+        { "id": 4, "name": "辐射区", "threshold": 1209 },
+        { "id": 5, "name": "旧世核心", "threshold": 2016 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "note": "九种资源 + 货币。W1 占位值，待模拟器校准。electricity 不在此表——它是内部产能，不可囤积（见 constants.json power 段）。",
+  "resources": [
+    {
+      "id": "food",
+      "name": "食物",
+      "startAmount": 40,
+      "capacity": 300,
+      "scavengePerDay": 0,
+      "tradable": true
+    },
+    {
+      "id": "water",
+      "name": "水",
+      "startAmount": 40,
+      "capacity": 300,
+      "scavengePerDay": 0,
+      "tradable": true
+    },
+    {
+      "id": "metal",
+      "name": "金属",
+      "startAmount": 60,
+      "capacity": 400,
+      "scavengePerDay": 6,
+      "tradable": true
+    },
+    {
+      "id": "parts",
+      "name": "零件",
+      "startAmount": 30,
+      "capacity": 300,
+      "scavengePerDay": 4,
+      "tradable": true
+    },
+    {
+      "id": "medicine",
+      "name": "药品",
+      "startAmount": 10,
+      "capacity": 120,
+      "scavengePerDay": 0.6,
+      "tradable": true
+    },
+    {
+      "id": "fuel",
+      "name": "燃料",
+      "startAmount": 30,
+      "capacity": 250,
+      "scavengePerDay": 3,
+      "tradable": true
+    },
+    {
+      "id": "cloth",
+      "name": "布料",
+      "startAmount": 20,
+      "capacity": 200,
+      "scavengePerDay": 2,
+      "tradable": true
+    },
+    {
+      "id": "electronics",
+      "name": "电子件",
+      "startAmount": 8,
+      "capacity": 120,
+      "scavengePerDay": 0.4,
+      "tradable": true
+    },
+    {
+      "id": "chemicals",
+      "name": "化学品",
+      "startAmount": 12,
+      "capacity": 150,
+      "scavengePerDay": 0.8,
+      "tradable": true
+    }
+  ],
+  "currencies": [
+    {
+      "id": "caps",
+      "name": "瓶盖",
+      "startAmount": 60,
+      "capacity": 99999
+    }
+  ]
+}

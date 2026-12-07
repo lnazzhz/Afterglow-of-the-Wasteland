@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 C · 标签分页 — 废土放置 UI 对比</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">废土 · 第 47 天</span>
+  <span class="badge">标准模式</span>
+  <span class="spacer"></span>
+  <span class="badge">理智 71</span>
+  <span class="badge">士气 68</span>
+  <span class="badge danger">创伤 ×1</span>
+  <span class="badge">原型 C · 分页</span>
+</header>
+
+<!-- 纯 CSS 标签切换，无 JS -->
+<input class="tab-in" type="radio" name="tab" id="t1" checked>
+<input class="tab-in" type="radio" name="tab" id="t2">
+<input class="tab-in" type="radio" name="tab" id="t3">
+<input class="tab-in" type="radio" name="tab" id="t4">
+<input class="tab-in" type="radio" name="tab" id="t5">
+
+<nav class="tabs">
+  <label for="t1">总览</label>
+  <label for="t2">角色</label>
+  <label for="t3">基地</label>
+  <label for="t4">探索</label>
+  <label for="t5">电台</label>
+</nav>
+
+<div class="pages">
+
+  <!-- 页 1：总览（三轴 + 事件摘要） -->
+  <section class="page p1">
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>三条轴</div>
+
+      <div class="axis">
+        <div class="axis-head"><span class="axis-name">生存适应</span><span class="axis-lv">拾荒客 <span class="of">/ 5</span></span></div>
+        <div class="bar"><i style="width:62%"></i></div>
+        <div class="axis-next">还差：<b>工坊 3 级</b> · <b>抗辐射药 ×2</b></div>
+      </div>
+      <div class="axis">
+        <div class="axis-head"><span class="axis-name">基地建设</span><span class="axis-lv">据点 <span class="of">/ 5</span></span></div>
+        <div class="bar amber"><i style="width:41%"></i></div>
+        <div class="axis-next">还差：<b>人口 20（现 11）</b> · <b>发电站 4 级</b></div>
+      </div>
+      <div class="axis">
+        <div class="axis-head"><span class="axis-name">野外探索</span><span class="axis-lv">城区 <span class="of">/ 5</span></span></div>
+        <div class="bar cyan"><i style="width:78%"></i></div>
+        <div class="axis-next">还差：<b>情报 ×2</b> · <b>战力 420（现 388）</b></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>今日摘要</div>
+      <div class="log">
+        <div class="log-item disaster">
+          <div class="meta"><span class="tag r">灾变</span><span>辐射雨 · 剩余 1 天</span></div>
+          <div class="body">净水 −40%，户外感染累积 +50%。建议暂停远征。</div>
+        </div>
+        <div class="log-item expedition">
+          <div class="meta"><span class="tag m">远征</span><span>第 48 天返回</span></div>
+          <div class="body">3 人前往「旧车库」，当前状态：行进中。</div>
+        </div>
+        <div class="log-item radio-1">
+          <div class="meta"><span class="tag g">锈声电台</span></div>
+          <div class="body">「今日辐射浓度适中，刚好能腌咸菜。」——老独眼</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页 2：角色 -->
+  <section class="page p2">
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>个人状态 · 生存适应</div>
+      <div class="vitals">
+        <div class="vital"><div class="vital-head"><span>生命</span><b>84/100</b></div><div class="bar red"><i style="width:84%"></i></div></div>
+        <div class="vital"><div class="vital-head"><span>理智</span><b>71/100</b></div><div class="bar"><i style="width:71%"></i></div></div>
+        <div class="vital"><div class="vital-head"><span>饥渴</span><b>12%</b></div><div class="bar amber"><i style="width:12%"></i></div></div>
+        <div class="vital"><div class="vital-head"><span>感染</span><b>8%</b></div><div class="bar amber"><i style="width:8%"></i></div></div>
+        <div class="vital"><div class="vital-head"><span>辐射累积</span><b>23%</b></div><div class="bar red"><i style="width:23%"></i></div></div>
+        <div class="vital"><div class="vital-head"><span>战力</span><b>388</b></div><div class="bar cyan"><i style="width:72%"></i></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>装备 8 槽 / 变异 2 槽</div>
+      <div class="fac"><span class="fac-name">头部 <span class="sub">防尘面罩 · 完好 62%</span></span><span class="tag m">普通</span></div>
+      <div class="fac"><span class="fac-name">躯干 <span class="sub">拼接护甲 · 完好 41%</span></span><span class="tag g">精良</span></div>
+      <div class="fac"><span class="fac-name">手部 <span class="sub">皮质手套 · 完好 78%</span></span><span class="tag m">普通</span></div>
+      <div class="fac"><span class="fac-name">主武器 <span class="sub">手工钢管 · 完好 55%</span></span><span class="tag g">精良</span></div>
+      <div class="fac"><span class="fac-name">副武器 <span class="sub">自制手枪 · 完好 33%</span></span><span class="tag c">稀有</span></div>
+      <div class="fac"><span class="fac-name">配件 <span class="sub">空</span></span><span class="tag m">—</span></div>
+      <div class="fac"><span class="fac-name">工具 <span class="sub">拆解钳 · 完好 90%</span></span><span class="tag m">普通</span></div>
+      <div class="fac"><span class="fac-name">背囊 <span class="sub">旧军用包 · 完好 68%</span></span><span class="tag g">精良</span></div>
+      <div class="fac" style="margin-top:8px;border-top:1px dashed var(--line-soft);padding-top:6px"><span class="fac-name">变异槽 1 <span class="sub">污染的肺 · 污染系</span></span><span class="tag p">套装 1/2</span></div>
+      <div class="fac"><span class="fac-name">变异槽 2 <span class="sub">空</span></span><span class="tag m">—</span></div>
+    </div>
+  </section>
+
+  <!-- 页 3：基地 -->
+  <section class="page p3">
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>设施 · 9 座 · 5 级</div>
+      <div class="fac"><span class="fac-name">发电站 <span class="sub">电力 18/25</span></span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">净水站 <span class="sub">产量 24/d</span></span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">农田 <span class="sub">农夫 ×4</span></span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">工坊 <span class="sub">改装上限 +2</span></span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">医疗站 <span class="sub">医师 ×2</span></span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">哨塔 <span class="sub">防御 42</span></span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">仓库 <span class="sub">存量 74%</span></span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">招募所 <span class="sub">人口 11/12</span></span><span class="pips"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="fac"><span class="fac-name">无线电台 <span class="sub">离线 8h · 情报 +1/d</span></span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>幸存者 · 11 人 · 士气 68</div>
+      <div class="res-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="res"><span>农夫</span><span>×4</span></div>
+        <div class="res"><span>工匠</span><span>×3</span></div>
+        <div class="res"><span>医师</span><span>×2</span></div>
+        <div class="res"><span>哨兵</span><span>×2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页 4：探索 -->
+  <section class="page p4">
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>五层探索半径</div>
+      <div class="fac"><span class="fac-name">近郊 <span class="sub">已清理 · 产出稳定</span></span><span class="tag g">已解锁</span></div>
+      <div class="fac"><span class="fac-name">城区 <span class="sub">拉锯中 · 探索度 78%</span></span><span class="tag a">进行中</span></div>
+      <div class="fac"><span class="fac-name">工业带 <span class="sub">需战力 420 + 情报 ×2</span></span><span class="tag m">未解锁</span></div>
+      <div class="fac"><span class="fac-name">辐射区 <span class="sub">？？？</span></span><span class="tag m">未解锁</span></div>
+      <div class="fac"><span class="fac-name">旧世核心 <span class="sub">？？？</span></span><span class="tag m">未解锁</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>远征队 · 1 支在外</div>
+      <div class="log">
+        <div class="log-item expedition">
+          <div class="meta"><span class="tag m">行进中</span><span>旧车库 · 支线副本</span></div>
+          <div class="body">3 人 · 补给 2 天 · 预计第 48 天 12:00 返回<br>
+          <span style="color:var(--muted)">离线期间照常行进，回线统一结算。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页 5：电台 -->
+  <section class="page p5">
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>三个频率</div>
+      <div class="freq">
+        <span class="active">锈声电台</span>
+        <span>前哨广播</span>
+        <span>外星频段</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="tick"></i>近期播报</div>
+      <div class="log">
+        <div class="log-item radio-1">
+          <div class="meta"><span>第 47 天 06:12</span><span class="tag g">锈声电台</span></div>
+          <div class="body">「早安，废土。今日辐射浓度适中，刚好能腌咸菜。出门记得带水，别带希望。」——老独眼</div>
+        </div>
+        <div class="log-item radio-2">
+          <div class="meta"><span>第 47 天 05:40</span><span class="tag c">前哨广播</span></div>
+          <div class="body">金属 ×8 换 药品 ×1。缺燃料的可以来找老周。</div>
+        </div>
+        <div class="log-item radio-3">
+          <div class="meta"><span>第 43 天 ——</span><span class="tag p">外星频段</span></div>
+          <div class="body">……周期性脉冲，间隔 3.2 秒……坐标指向工业带以东……（信号残缺）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="pages">
+  <div class="proto-note">
+    <b>原型 C · 标签分页</b>：系统各自独立成页，结构最整齐、每页负担最小。
+    缺点：<b>看不到全局</b>——放置游戏最怕玩家不知道该看哪；需要额外的“总览页”补偿（本原型第 1 页就是补偿）。
+  </div>
+</div>
+
+</body>
+</html>

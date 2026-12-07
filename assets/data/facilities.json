@@ -1,0 +1,87 @@
+{
+  "note": "九座设施 × 5 级。用 baseCost + costGrowth 生成曲线，不手写 45 条（避免配置错误）。effect.type 是代码里的唯一切入点，新增效果需在 core 里实现。",
+  "maxLevel": 5,
+  "facilities": [
+    {
+      "id": "power",
+      "name": "发电站",
+      "effect": { "type": "power_output", "perLevel": 6 },
+      "powerUse": 0,
+      "baseCost": { "metal": 30, "parts": 20 },
+      "costGrowth": 1.6,
+      "upkeep": { "parts": 0.5, "metal": 0.2 }
+    },
+    {
+      "id": "water",
+      "name": "净水站",
+      "effect": { "type": "produce_water", "perLevel": 12 },
+      "powerUse": 2,
+      "baseCost": { "metal": 25, "parts": 15 },
+      "costGrowth": 1.55,
+      "upkeep": { "parts": 0.4 }
+    },
+    {
+      "id": "farm",
+      "name": "农田",
+      "effect": { "type": "produce_food", "perLevel": 10 },
+      "powerUse": 2,
+      "baseCost": { "metal": 20, "cloth": 10 },
+      "costGrowth": 1.5,
+      "upkeep": { "parts": 0.3, "fuel": 0.2 }
+    },
+    {
+      "id": "workshop",
+      "name": "工坊",
+      "effect": { "type": "gear_cap_ratio", "perLevel": 0.15 },
+      "powerUse": 2,
+      "baseCost": { "metal": 35, "parts": 25 },
+      "costGrowth": 1.65,
+      "upkeep": { "parts": 0.6 }
+    },
+    {
+      "id": "medical",
+      "name": "医疗站",
+      "effect": { "type": "heal_rate", "perLevel": 1 },
+      "powerUse": 1,
+      "baseCost": { "metal": 20, "medicine": 8 },
+      "costGrowth": 1.5,
+      "upkeep": { "medicine": 0.2, "water": 0.5 }
+    },
+    {
+      "id": "tower",
+      "name": "哨塔",
+      "effect": { "type": "defense", "perLevel": 10 },
+      "powerUse": 0,
+      "baseCost": { "metal": 25, "parts": 10 },
+      "costGrowth": 1.5,
+      "upkeep": { "parts": 0.3 }
+    },
+    {
+      "id": "warehouse",
+      "name": "仓库",
+      "effect": { "type": "capacity_ratio", "perLevel": 0.12 },
+      "powerUse": 0,
+      "baseCost": { "metal": 30 },
+      "costGrowth": 1.45,
+      "upkeep": { "metal": 0.2 }
+    },
+    {
+      "id": "recruiter",
+      "name": "招募所",
+      "effect": { "type": "population_cap", "perLevel": 2 },
+      "powerUse": 1,
+      "baseCost": { "metal": 25, "cloth": 15 },
+      "costGrowth": 1.55,
+      "upkeep": { "food": 0.5, "water": 0.5 }
+    },
+    {
+      "id": "radio",
+      "name": "无线电台",
+      "effect": { "type": "offline_hours", "perLevel": 3 },
+      "powerUse": 1,
+      "baseCost": { "metal": 20, "electronics": 6 },
+      "costGrowth": 1.6,
+      "upkeep": { "electronics": 0.1, "parts": 0.2 }
+    }
+  ]
+}

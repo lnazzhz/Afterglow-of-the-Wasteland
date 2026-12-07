@@ -1,0 +1,29 @@
+* text=auto eol=lf
+
+# 文本（可 diff）
+*.ts   text
+*.vue  text
+*.json text
+*.md   text
+*.css  text
+*.html text
+*.yml  text
+
+# 二进制（不做行尾转换、不做 diff）
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.mp3  binary
+*.wav  binary
+*.ogg  binary
+*.flac binary
+*.mp4  binary
+*.glb  binary
+
+# glTF 的 .gltf 是 JSON，按文本处理
+*.gltf text
+
+# 锁文件作为生成物，diff 噪音大但需要留痕
+pnpm-lock.yaml linguist-generated=true
