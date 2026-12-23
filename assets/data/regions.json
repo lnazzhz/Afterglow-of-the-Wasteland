@@ -1,0 +1,50 @@
+{
+  "note": "五个探索深度（A3 / 4.1）与三种区域状态（A7）。minPower 是进入该区域所需的个人战力（交叉依赖 X2：个人战力 → 荒野层级门槛）。pollution / radiation 是该区域的污染与辐射强度，每天按它累积感染与辐射。scavengeMult 放大拾荒产出。materials 是在这里拾荒或巡逻时各稀有材料的出现概率。",
+
+  "states": {
+    "contested": { "name": "拉锯", "desc": "有敌对势力驻扎，反复争夺。主线在这里推进。", "threatMult": 1, "yieldMult": 1, "rareMult": 1 },
+    "cleared": { "name": "已清理", "desc": "威胁低，产出稳定，适合安心拾荒。", "threatMult": 0.8, "yieldMult": 1.15, "rareMult": 0.6 },
+    "fallen": { "name": "沦陷", "desc": "被变异体或外星造物占据。高危，但稀有材料更多。", "threatMult": 1.5, "yieldMult": 0.9, "rareMult": 2 }
+  },
+
+  "fallenDays": 3,
+  "fallenByDisasters": ["horde", "alien_patrol"],
+
+  "regions": [
+    {
+      "depth": 1, "id": "outskirts", "name": "近郊", "minPower": 0,
+      "scavengeMult": 1, "pollution": 0.5, "radiation": 0,
+      "desc": "倒塌的收费站、成片的废车棚，还有一根你还没捡起来的钢管。",
+      "enemies": ["mutant_bug", "mutant_rat", "scav_rival"],
+      "materials": { "bug_shell": 0.06 }
+    },
+    {
+      "depth": 2, "id": "city", "name": "城区", "minPower": 150,
+      "scavengeMult": 1.6, "pollution": 1, "radiation": 0.5,
+      "desc": "写字楼塌了一半，玻璃幕墙还挂在上面，风一吹就掉一片下来。楼下的便利店是所有人心里的圣地。",
+      "enemies": ["raider_scout", "mutant_hound", "alien_drone"],
+      "materials": { "prewar_part": 0.05, "bug_shell": 0.04 }
+    },
+    {
+      "depth": 3, "id": "industrial", "name": "工业带", "minPower": 260,
+      "scavengeMult": 2.4, "pollution": 1.5, "radiation": 1.5,
+      "desc": "炼油厂、自来水厂和一座没人敢靠近的变电站在这里排成一排。管道里还有压力，没人知道为什么。",
+      "enemies": ["raider_thug", "mutant_bloater", "alien_walker"],
+      "materials": { "prewar_part": 0.1, "isotope_cell": 0.03 }
+    },
+    {
+      "depth": 4, "id": "radzone", "name": "辐射区", "minPower": 420,
+      "scavengeMult": 3.4, "pollution": 2, "radiation": 4,
+      "desc": "这里的指示牌都烤弯了，上面的字认不出一个。盖革计数器从你踏进来那一刻起就没停过，像一只不肯安静的鸟。",
+      "enemies": ["raider_enforcer", "mutant_abomination", "alien_hunter"],
+      "materials": { "isotope_cell": 0.1, "prewar_part": 0.08 }
+    },
+    {
+      "depth": 5, "id": "core", "name": "旧世核心", "minPower": 640,
+      "scavengeMult": 4.5, "pollution": 2, "radiation": 3,
+      "desc": "外星人留下的那座东西。它在城市正中央发出一种接近黄昏的光，所有人都见过，没有人进去过。",
+      "enemies": ["raider_knight", "mutant_devourer", "alien_warden"],
+      "materials": { "alien_alloy": 0.12, "isotope_cell": 0.08 }
+    }
+  ]
+}

@@ -2,12 +2,42 @@
 
 废土题材文字放置游戏。玩家从一个捡钢管的独行者，长成一座聚落的领袖，最后带队走进外星人留下的旧世核心。
 
-> 当前阶段：**门 1a · W1 已完成（骨架与模拟器），W2 进行中（底座）**
+1 现实小时 = 1 游戏日。离开时营地自己过日子：设施继续产水粮，幸存者继续拾荒，回来后结算离线收益（8 小时内全额，8–24 小时衰减，超过 24 小时不计）。
+
 > 仓库：https://github.com/lnazzhz/Afterglow-of-the-Wasteland
+> 分支：`feature/full-game`（完整版开发线）
 
 ---
 
-## 设计与数值文档（先读这里）
+## 直接玩（不用装任何东西）
+
+发布产物是**单个文件** `docs/index.html`（约 320 KB，全部数据与代码内联，无网络依赖）：
+
+- **电脑**：双击 `docs/index.html`，浏览器直接打开可玩；
+- **手机**：把文件传到手机（或部署到 GitHub Pages 后用手机浏览器打开），存档存在浏览器本地；
+- **GitHub Pages**：仓库设置里把 Pages 来源设为 `main` 分支 `/docs` 目录即可（需要仓库主人自己开启）。
+
+存档可以导出成文本 / 从文本导入，换设备接着玩。
+
+## 开发
+
+```bash
+npm install        # 安装依赖
+npm run dev        # 开发服务器
+npm run test       # Vitest（20 条跨模块回归）
+npm run selftest   # Node 自检（111 条断言，无依赖可跑）
+npm run validate   # 数据表校验（0 问题才算过）
+npm run release    # 构建单文件 docs/index.html
+npm run sim -- --days 300 --seed 1234   # 数值模拟
+npm run calibrate  # 反推三轴阈值（改 axisProgress 参数后必须重跑）
+```
+
+数值基线（seed 1234 / standard / 1440 天 / 每天 24 次主动行动）：
+主线第 1160 天打穿；三轴到第 5 段同期差 4.1%；倒下 7/2379 场；离线损失率 10%；电力停摆 0 小时。
+
+---
+
+## 设计与数值文档
 
 | 文档 | 内容 |
 |---|---|
@@ -16,63 +46,38 @@
 | [02-技术架构](design/gdd/02-技术架构.md) | 分层规则 6 条、目录结构、存档方案、测试三层 |
 | [数值骨架 v0.2](design/balance/数值骨架-v0.md) | 曲线、公式、五项模拟指标、TBD 清单 |
 | [门1a 周计划](production/sprints/门1a-周计划.md) | W1–W7 逐周任务与验收 |
-| [W1 报告](production/session-logs/W1-报告.md) | 已完成内容、模拟器抓到的问题、遗留项 |
+| [验收记录](production/制作总纲.md) | §15 · 实测数值与验收结论 |
 
-UI 布局原型在 `prototypes/ui-layout/`，已定 **C 分页结构**（5 页：总览/角色/基地/探索/电台）。
+UI 为 **C 分页结构**（5 页：总览/角色/基地/探索/电台），CRT 复古终端主题，桌面顶部标签页、窄屏底部导航（触控目标 ≥44px），支持系统级「减少动态效果」。
 
 ---
 
 ## 目录结构
 
 ```
-game/
-├── assets/data/      # ★ 所有数值与内容表（JSON），代码禁止硬编码
+├── assets/data/      # ★ 所有数值与内容表（JSON，18 张），代码禁止硬编码
+├── docs/             # 发布产物（index.html，单文件）
 ├── design/           # 设计文档
-├── production/       # 周计划与阶段报告
+├── production/       # 总纲、周计划与阶段报告
 ├── prototypes/       # UI 原型（静态 HTML）
-├── sim/              # 数值模拟器（纯 Node，零前端依赖）
+├── sim/              # 数值模拟器 + 机器人通关 + 自检（纯 Node，零前端依赖）
 ├── src/
-│   ├── core/         # ★ 纯逻辑，零 Vue 依赖，全部配测试
-│   ├── data/         # 数据表类型与访问器
-│   ├── stores/       # Pinia（W3 起）
-│   ├── views/        # 五个页面
-│   ├── components/   # 通用组件
-│   └── ui/           # CRT 主题设计系统
-└── tests/            # 跨模块测试（W2 起）
-```
-
----
-
-## 常用命令
-
-> 本机 Node 未加入 PATH 时，用完整路径 `C:\Users\PC\.dsh\...\node.exe`。
-
-```bash
-# 自检（当前替代 Vitest，34 项断言）
-node sim/selftest.ts
-
-# 数值模拟：五项核心指标
-node sim/runner.ts --days 300 --seed 1234 --mode standard
-
-# 反推三轴阈值（改动 axisProgress 参数后必须重跑）
-node sim/runner.ts --days 1440 --seed 1234 --calibrate
-
-# 前端（依赖安装后可用）
-pnpm install
-pnpm dev
-pnpm build
+│   ├── core/         # ★ 纯逻辑：经济/生存/装备/变异/战斗/探索/任务/存档，零 Vue 依赖
+│   ├── ui/           # Pinia store、CRT 主题、存储与音效适配器、五个页面
+│   └── App.vue       # 外壳：标题/难度/开场广播/五页/战报/离线报告/结局
+└── tests/            # Vitest 跨模块回归
 ```
 
 ---
 
 ## 三条硬规则
 
-1. **`src/core/**` 不许 import Vue / Pinia / DOM** —— 必须能被 Node 直接跑。
-2. **数值不得硬编码** —— 一律进 `assets/data/*.json`，启动时校验。
-3. **改数值必跑模拟回归** —— 与基线对比，超阈值即不算通过。
+1. **`src/core/**` 不许 import Vue / Pinia / DOM** —— 必须能被 Node 直接跑（模拟器与测试都这么跑）。
+2. **数值不得硬编码** —— 一律进 `assets/data/*.json`，启动时校验，缺失或非数值直接报错。
+3. **改数值必跑模拟回归** —— `npm run sim`，与基线对比；改了行动节奏或轴进度参数后 `npm run calibrate` 重推阈值。
 
 ---
 
 ## 素材策略
 
-美术全部重做（H3 定案），因此本仓库**不收录素材二进制**：`assets/audio/`、`assets/art/`、`*.wav`、`*.mp4` 等已在 `.gitignore` 中排除。只有 `assets/data/` 的表格入库。
+美术全部重做（H3 定案），因此本仓库**不收录素材二进制**：音效全部由 WebAudio 现场合成，无音频文件。只有 `assets/data/` 的表格与 `docs/index.html` 的发布产物入库。

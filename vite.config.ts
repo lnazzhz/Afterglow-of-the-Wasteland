@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 
-// 说明：assets/data 下的 JSON 不经过 Vite 打包，运行时由 data/loader 读取。
-// 门 3 多端交付时同样是纯静态产物，不需要后端。
+// 说明：assets/data 下的 JSON 会内联进产物（assembleTables 直接吃静态导入）。
+// 发布用 vite.release.config.ts，产物是单个 docs/index.html：电脑双击可玩，手机浏览器打开可玩。
 export default defineConfig({
   plugins: [vue()],
   resolve: {

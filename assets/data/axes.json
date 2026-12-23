@@ -3,47 +3,113 @@
   "calibration": {
     "targetGameDays": 1440,
     "targetRealDays": 60,
-    "ratios": [0, 0.15, 0.35, 0.6, 1],
+    "ratios": [
+      0,
+      0.15,
+      0.35,
+      0.6,
+      1
+    ],
     "simulatedProgressAtTarget": {
-      "survival": 2997.6,
-      "base": 2072.9,
-      "explore": 2016.0
+      "survival": 6733.333333333334,
+      "base": 7852.083333333334,
+      "explore": 5942.708333333334
     },
-    "calibratedAt": "seed 1234 / standard / 1440 天 / floor 取整",
-    "note": "换 seed 或改任意 axisProgress 参数后，阈值需要重新校准"
+    "calibratedAt": "seed 1234 / standard / 1440 天 / 机器人每天 36 次主动行动 / floor 取整",
+    "note": "阈值由 sim/runner.ts --days 1440 --calibrate 反推（机器人每天 36 次主动行动）。改任何 axisProgress 参数或行动节奏后必须重跑。"
   },
   "axes": [
     {
       "id": "survival",
       "name": "生存适应",
       "stages": [
-        { "id": 1, "name": "适应者", "threshold": 0 },
-        { "id": 2, "name": "拾荒客", "threshold": 449 },
-        { "id": 3, "name": "老练幸存者", "threshold": 1049 },
-        { "id": 4, "name": "荒原游侠", "threshold": 1798 },
-        { "id": 5, "name": "传说幸存者", "threshold": 2997 }
+        {
+          "id": 1,
+          "name": "适应者",
+          "threshold": 0
+        },
+        {
+          "id": 2,
+          "name": "拾荒客",
+          "threshold": 930
+        },
+        {
+          "id": 3,
+          "name": "老练幸存者",
+          "threshold": 2171
+        },
+        {
+          "id": 4,
+          "name": "荒原游侠",
+          "threshold": 3722
+        },
+        {
+          "id": 5,
+          "name": "传说幸存者",
+          "threshold": 6205
+        }
       ]
     },
     {
       "id": "base",
       "name": "基地建设",
       "stages": [
-        { "id": 1, "name": "营地", "threshold": 0 },
-        { "id": 2, "name": "据点", "threshold": 310 },
-        { "id": 3, "name": "聚落", "threshold": 725 },
-        { "id": 4, "name": "堡垒", "threshold": 1243 },
-        { "id": 5, "name": "火种", "threshold": 2072 }
+        {
+          "id": 1,
+          "name": "营地",
+          "threshold": 0
+        },
+        {
+          "id": 2,
+          "name": "据点",
+          "threshold": 1084
+        },
+        {
+          "id": 3,
+          "name": "聚落",
+          "threshold": 2532
+        },
+        {
+          "id": 4,
+          "name": "堡垒",
+          "threshold": 4341
+        },
+        {
+          "id": 5,
+          "name": "火种",
+          "threshold": 7236
+        }
       ]
     },
     {
       "id": "explore",
       "name": "野外探索",
       "stages": [
-        { "id": 1, "name": "近郊", "threshold": 0 },
-        { "id": 2, "name": "城区", "threshold": 302 },
-        { "id": 3, "name": "工业带", "threshold": 705 },
-        { "id": 4, "name": "辐射区", "threshold": 1209 },
-        { "id": 5, "name": "旧世核心", "threshold": 2016 }
+        {
+          "id": 1,
+          "name": "近郊",
+          "threshold": 0
+        },
+        {
+          "id": 2,
+          "name": "城区",
+          "threshold": 820
+        },
+        {
+          "id": 3,
+          "name": "工业带",
+          "threshold": 1917
+        },
+        {
+          "id": 4,
+          "name": "辐射区",
+          "threshold": 3286
+        },
+        {
+          "id": 5,
+          "name": "旧世核心",
+          "threshold": 5476
+        }
       ]
     }
   ]

@@ -1,0 +1,639 @@
+{
+  "note": "装备目录与词条（W5）。每件装备的描述按 G2 规范：一个具体细节加一句主观吐槽。tier 对应掉落区域深度（1–5）；origin 分自制 scrap、战前遗留 prewar、外星 alien 三段。power 是完好度 100%、普通品质时的基础战力；stats 是附加的具体属性。",
+  "rarityMult": {
+    "white": 1,
+    "green": 1.15,
+    "blue": 1.35,
+    "purple": 1.6,
+    "orange": 2
+  },
+  "condition": {
+    "note": "掉落时的完好度在 dropMin–dropMax 之间随机取值（0–100）。维修规则见 items.json durability。",
+    "dropMin": 45,
+    "dropMax": 95
+  },
+  "tierWeight": {
+    "note": "掉落时按目录档位与区域深度的差距取权重：0 同档，1 低一档，2 低两档及以上。",
+    "0": 4,
+    "1": 3,
+    "2": 1
+  },
+  "dismantle": {
+    "note": "拆解回收：零件 = 基础战力 × items.json 的 scrapYieldRatio；战前装备额外回收金属，外星装备额外给外星残骸。",
+    "prewarMetalRatio": 0.1,
+    "alienAlloyPerItem": 1
+  },
+  "weaponClassById": {
+    "note": "主武器或副武器的动作句类型，对应 enemies.json templates.weaponLines 的分组。两样都没带时按 unarmed 处理。",
+    "pipe_steel": "blunt",
+    "crowbar": "blunt",
+    "axe_fire": "blade",
+    "knife_file": "blade",
+    "blade_phase": "blade",
+    "gun_nail": "gun",
+    "rifle_prewar": "gun",
+    "cutter_plasma": "gun",
+    "sawnoff": "gun",
+    "pulse_pistol": "gun",
+    "sling": "gun"
+  },
+  "affixes": [
+    {
+      "id": "honed",
+      "name": "开了刃",
+      "stat": "atk",
+      "value": 6,
+      "power": 6,
+      "slots": [
+        "primary",
+        "secondary"
+      ],
+      "desc": "磨得能反光。砍人的时候顺便照个镜子。"
+    },
+    {
+      "id": "heavy",
+      "name": "配重加粗",
+      "stat": "atk",
+      "value": 9,
+      "power": 8,
+      "slots": [
+        "primary"
+      ],
+      "desc": "更沉了。砸得更快，举得更慢。"
+    },
+    {
+      "id": "padded",
+      "name": "塞了报纸",
+      "stat": "def",
+      "value": 5,
+      "power": 5,
+      "slots": [
+        "head",
+        "torso"
+      ],
+      "desc": "战前旧报纸当填充物。头条写着『经济形势大好』。"
+    },
+    {
+      "id": "plates",
+      "name": "铆了铁片",
+      "stat": "def",
+      "value": 8,
+      "power": 8,
+      "slots": [
+        "torso",
+        "hands"
+      ],
+      "desc": "用 Traffic 标志牌铆的。『前方施工』，现在贴在你胸口。"
+    },
+    {
+      "id": "grippy",
+      "name": "缠了胶布",
+      "stat": "gather",
+      "value": 6,
+      "power": 6,
+      "slots": [
+        "hands",
+        "tool"
+      ],
+      "desc": "手感好多了。胶布是从一个不再需要它的人手上拿的。"
+    },
+    {
+      "id": "roomy",
+      "name": "扩了容量",
+      "stat": "gather",
+      "value": 9,
+      "power": 8,
+      "slots": [
+        "pack",
+        "tool"
+      ],
+      "desc": "能多装三斤破烂。三斤破烂也是破烂，但现在是你的了。"
+    },
+    {
+      "id": "sturdy",
+      "name": "缝了三层",
+      "stat": "hp",
+      "value": 12,
+      "power": 7,
+      "slots": [
+        "torso",
+        "pack"
+      ],
+      "desc": "针脚密得像账本。缝它的人显然很怕死。"
+    },
+    {
+      "id": "lucky",
+      "name": "有点邪门",
+      "stat": "crit",
+      "value": 0.04,
+      "power": 7,
+      "slots": [
+        "accessory",
+        "primary",
+        "secondary"
+      ],
+      "desc": "说不上为什么，用它的时候手总是更稳。"
+    },
+    {
+      "id": "sealed",
+      "name": "密封处理",
+      "stat": "infectionResist",
+      "value": 0.2,
+      "power": 5,
+      "slots": [
+        "head",
+        "torso",
+        "hands"
+      ],
+      "desc": "涂了一层不知名的胶。闻着像医院，但至少不漏。"
+    },
+    {
+      "id": "leaded",
+      "name": "含铅夹层",
+      "stat": "radResist",
+      "value": 0.25,
+      "power": 5,
+      "slots": [
+        "torso",
+        "head",
+        "pack"
+      ],
+      "desc": "用旧鱼坠熔的。防辐射，也防你跑快。"
+    }
+  ],
+  "materials": [
+    {
+      "id": "bug_shell",
+      "name": "虫壳",
+      "source": "变异生物",
+      "desc": "巴掌大的一块壳，硬得出奇。可以做护甲的衬片。"
+    },
+    {
+      "id": "alien_alloy",
+      "name": "外星残骸",
+      "source": "外星造物",
+      "desc": "轻得不像金属，摸上去微微发温。战前的物理课本对它保持沉默。"
+    },
+    {
+      "id": "prewar_part",
+      "name": "战前精密件",
+      "source": "城区与工业带",
+      "desc": "还封在原厂油纸里。生产它的工厂已经变成了一个水坑。"
+    },
+    {
+      "id": "isotope_cell",
+      "name": "同位素电池",
+      "source": "辐射区",
+      "desc": "标签上的骷髅已经晒褪色了，电池倒还是满的。"
+    }
+  ],
+  "bases": [
+    {
+      "id": "cap_baseball",
+      "name": "棒球帽",
+      "slot": "head",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 6,
+      "stats": {
+        "def": 2
+      },
+      "desc": "帽檐上的队徽磨没了。不管它原来属于谁，现在它属于你的脑袋。"
+    },
+    {
+      "id": "helmet_moto",
+      "name": "摩托车头盔",
+      "slot": "head",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 13,
+      "stats": {
+        "def": 6
+      },
+      "desc": "面罩裂了一道缝。风一灌进来就呜呜响，像在替前任车主哭。"
+    },
+    {
+      "id": "helm_riot",
+      "name": "战前防暴盔",
+      "slot": "head",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 26,
+      "stats": {
+        "def": 12
+      },
+      "desc": "内侧还贴着一张标语贴纸：『保持冷静，继续排队』。"
+    },
+    {
+      "id": "helm_chitin",
+      "name": "外星骨甲盔",
+      "slot": "head",
+      "tier": 5,
+      "origin": "alien",
+      "power": 46,
+      "stats": {
+        "def": 22,
+        "radResist": 0.2
+      },
+      "desc": "它会自己调整大小来贴合你的头。这件事你尽量不去多想。"
+    },
+    {
+      "id": "jacket_canvas",
+      "name": "帆布工装夹克",
+      "slot": "torso",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 10,
+      "stats": {
+        "def": 3,
+        "hp": 6
+      },
+      "desc": "肘部磨得发亮，口袋里还有半张工资条。数字小得可笑。"
+    },
+    {
+      "id": "armor_tire",
+      "name": "轮胎护甲",
+      "slot": "torso",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 20,
+      "stats": {
+        "def": 10,
+        "hp": 10
+      },
+      "desc": "四条自行车外胎编成的。防砍不防扎，也不防别人盯着你看。"
+    },
+    {
+      "id": "vest_ballistic",
+      "name": "防弹背心",
+      "slot": "torso",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 40,
+      "stats": {
+        "def": 18,
+        "hp": 22
+      },
+      "desc": "防弹板过期了。具体过期多少年，标签被血糊住了，看不清。"
+    },
+    {
+      "id": "suit_lead",
+      "name": "铅衬防护服",
+      "slot": "torso",
+      "tier": 4,
+      "origin": "prewar",
+      "power": 62,
+      "stats": {
+        "def": 24,
+        "hp": 34,
+        "radResist": 0.35
+      },
+      "desc": "重得像穿了一台洗衣机。但穿上它，辐射区的盖革计数器会安静得像哄孩子睡觉。"
+    },
+    {
+      "id": "carapace_alien",
+      "name": "外星几丁质胸甲",
+      "slot": "torso",
+      "tier": 5,
+      "origin": "alien",
+      "power": 88,
+      "stats": {
+        "def": 36,
+        "hp": 48,
+        "infectionResist": 0.2
+      },
+      "desc": "它会在夜里轻轻起伏。你告诉自己那只是热胀冷缩。"
+    },
+    {
+      "id": "gloves_fingerless",
+      "name": "露指手套",
+      "slot": "hands",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 5,
+      "stats": {
+        "gather": 4
+      },
+      "desc": "指尖全露在外面。翻垃圾利索，冬天遭罪。"
+    },
+    {
+      "id": "gloves_weld",
+      "name": "焊工手套",
+      "slot": "hands",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 12,
+      "stats": {
+        "gather": 8,
+        "def": 3
+      },
+      "desc": "左手那只烫出了一个洞，正好露出大拇指。修东西的时候意外地好用。"
+    },
+    {
+      "id": "gloves_tactical",
+      "name": "战术手套",
+      "slot": "hands",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 24,
+      "stats": {
+        "gather": 14,
+        "def": 6
+      },
+      "desc": "指节处缝着钢片。原主人的名字用记号笔写在袖口：『阿强』。"
+    },
+    {
+      "id": "gloves_tendon",
+      "name": "外星肌腱护手",
+      "slot": "hands",
+      "tier": 5,
+      "origin": "alien",
+      "power": 46,
+      "stats": {
+        "gather": 28,
+        "def": 10
+      },
+      "desc": "戴上之后手指能弯到不该弯的角度。拧螺丝很好用，照镜子很不好受。"
+    },
+    {
+      "id": "pipe_steel",
+      "name": "钢管",
+      "slot": "primary",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 14,
+      "stats": {
+        "atk": 5
+      },
+      "desc": "半米长的水管，一头被砸扁了。废土上最古老的外交工具。"
+    },
+    {
+      "id": "axe_fire",
+      "name": "消防斧",
+      "slot": "primary",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 30,
+      "stats": {
+        "atk": 11
+      },
+      "desc": "斧刃上刻着『仅限紧急情况』。现在天天都是。"
+    },
+    {
+      "id": "gun_nail",
+      "name": "冲压钉枪",
+      "slot": "primary",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 26,
+      "stats": {
+        "atk": 13,
+        "crit": 0.04
+      },
+      "desc": "用打气的灭火器当动力。射程短得感人，但被钉住的人不会抱怨这个。"
+    },
+    {
+      "id": "rifle_prewar",
+      "name": "战前突击步枪",
+      "slot": "primary",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 56,
+      "stats": {
+        "atk": 22,
+        "crit": 0.05
+      },
+      "desc": "枪托上刻满了正字。你没去数，也不想数。"
+    },
+    {
+      "id": "cutter_plasma",
+      "name": "等离子切割器",
+      "slot": "primary",
+      "tier": 4,
+      "origin": "prewar",
+      "power": 86,
+      "stats": {
+        "atk": 34,
+        "crit": 0.06
+      },
+      "desc": "本来是拆船用的。拆船和拆人，从工具的角度看没有区别。"
+    },
+    {
+      "id": "blade_phase",
+      "name": "外星相位刃",
+      "slot": "primary",
+      "tier": 5,
+      "origin": "alien",
+      "power": 128,
+      "stats": {
+        "atk": 50,
+        "crit": 0.1
+      },
+      "desc": "刃口并不存在，但它切开的东西都同意它存在。"
+    },
+    {
+      "id": "sling",
+      "name": "弹弓",
+      "slot": "secondary",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 7,
+      "stats": {
+        "atk": 2
+      },
+      "desc": "Y 形树杈配自行车内胎。弹药是煤渣，产量取决于你蹲多久。"
+    },
+    {
+      "id": "knife_file",
+      "name": "锉刀匕首",
+      "slot": "secondary",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 9,
+      "stats": {
+        "atk": 3,
+        "crit": 0.03
+      },
+      "desc": "半根锉刀磨出来的。原本用来修模具，现在用来修人。"
+    },
+    {
+      "id": "sawnoff",
+      "name": "锯短霰弹枪",
+      "slot": "secondary",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 42,
+      "stats": {
+        "atk": 16
+      },
+      "desc": "枪管短得像在开玩笑。两发，打完就得重新想人生。"
+    },
+    {
+      "id": "pulse_pistol",
+      "name": "外星脉冲手枪",
+      "slot": "secondary",
+      "tier": 5,
+      "origin": "alien",
+      "power": 78,
+      "stats": {
+        "atk": 30,
+        "crit": 0.08
+      },
+      "desc": "没有扳机，它认你的手纹。偶尔在你睡着时自己亮一下，像在思考。"
+    },
+    {
+      "id": "watch_pocket",
+      "name": "不走的怀表",
+      "slot": "accessory",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 5,
+      "stats": {
+        "hp": 4
+      },
+      "desc": "指针停在四点十一分。在废土上，一个确定不动的数字也算一种安慰。"
+    },
+    {
+      "id": "chain_caps",
+      "name": "瓶盖项链",
+      "slot": "accessory",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 13,
+      "stats": {
+        "crit": 0.03,
+        "gather": 4
+      },
+      "desc": "三十七个瓶盖串成。戴着它等于把钱挂在脖子上，也等于宣告你惹不起。"
+    },
+    {
+      "id": "watch_smart",
+      "name": "战前智能手表",
+      "slot": "accessory",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 28,
+      "stats": {
+        "crit": 0.05,
+        "gather": 8
+      },
+      "desc": "每天早上九点准时提醒你开会。你每次都点『稍后提醒』。"
+    },
+    {
+      "id": "shard_resonant",
+      "name": "外星共振片",
+      "slot": "accessory",
+      "tier": 5,
+      "origin": "alien",
+      "power": 52,
+      "stats": {
+        "crit": 0.1,
+        "hp": 16
+      },
+      "desc": "贴着皮肤会嗡嗡响。频率刚好和你的心跳错开半拍。"
+    },
+    {
+      "id": "screwdriver",
+      "name": "十字螺丝刀",
+      "slot": "tool",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 6,
+      "stats": {
+        "gather": 6
+      },
+      "desc": "手柄用绝缘胶带缠了七层。拆过的东西比大多数人见过的都多。"
+    },
+    {
+      "id": "crowbar",
+      "name": "撬棍",
+      "slot": "tool",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 15,
+      "stats": {
+        "gather": 12,
+        "atk": 2
+      },
+      "desc": "红色的。战前有个说法，拿红色撬棍的人最后都成了博士。"
+    },
+    {
+      "id": "multitool",
+      "name": "战前多功能工具",
+      "slot": "tool",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 30,
+      "stats": {
+        "gather": 22,
+        "def": 2
+      },
+      "desc": "十四种功能，说明书在第三种就让人看不懂了。剩下十一种靠猜。"
+    },
+    {
+      "id": "dissolver",
+      "name": "外星解离器",
+      "slot": "tool",
+      "tier": 5,
+      "origin": "alien",
+      "power": 58,
+      "stats": {
+        "gather": 40,
+        "atk": 4
+      },
+      "desc": "对准废铁按一下，废铁就变成整齐的零件堆。对准别的东西它也照做不误。"
+    },
+    {
+      "id": "bag_woven",
+      "name": "塑料编织袋",
+      "slot": "pack",
+      "tier": 1,
+      "origin": "scrap",
+      "power": 6,
+      "stats": {
+        "gather": 3,
+        "hp": 3
+      },
+      "desc": "印着『50kg』。装到二十斤就开始勒肩膀，这个数字是它一生中最大的谎言。"
+    },
+    {
+      "id": "pack_hiking",
+      "name": "登山包",
+      "slot": "pack",
+      "tier": 2,
+      "origin": "scrap",
+      "power": 16,
+      "stats": {
+        "gather": 10,
+        "hp": 8
+      },
+      "desc": "侧面还插着一根登山杖。原主人显然没走到山顶。"
+    },
+    {
+      "id": "pack_tactical",
+      "name": "战术背囊",
+      "slot": "pack",
+      "tier": 3,
+      "origin": "prewar",
+      "power": 32,
+      "stats": {
+        "gather": 18,
+        "hp": 14
+      },
+      "desc": "十二个口袋，每个口袋上都印着用途。你只在里面装食物和子弹。"
+    },
+    {
+      "id": "pack_spatial",
+      "name": "外星空间囊",
+      "slot": "pack",
+      "tier": 5,
+      "origin": "alien",
+      "power": 60,
+      "stats": {
+        "gather": 32,
+        "hp": 20
+      },
+      "desc": "里面比外面大。有一次你伸手进去，摸到了一只不属于你的手，后来再没摸到过。"
+    }
+  ]
+}

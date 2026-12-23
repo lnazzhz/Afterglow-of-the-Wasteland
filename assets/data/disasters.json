@@ -1,42 +1,123 @@
 {
   "note": "灾变表（W2 外置）：8 种共享 + 4 档专属。每档专属各教一种新玩法（00-立项定案 7.5）。损失由 defense 减免后计算，见 constants.json 的 defense 段。",
   "shared": [
-    { "id": "sandstorm", "name": "沙暴", "mitigatedBy": "warehouse", "effect": { "resource": "food", "ratio": 0.08 } },
-    { "id": "rad_rain", "name": "辐射雨", "mitigatedBy": "water", "effect": { "resource": "water", "ratio": 0.1 } },
-    { "id": "horde", "name": "尸潮", "mitigatedBy": "tower", "effect": { "resource": "parts", "ratio": 0.07, "sanity": 6 } },
-    { "id": "raiders", "name": "掠夺者袭击", "mitigatedBy": "tower", "effect": { "resource": "metal", "ratio": 0.1 } },
-    { "id": "alien_patrol", "name": "外星巡逻", "mitigatedBy": "tower", "effect": { "resource": "electronics", "ratio": 0.15 } },
-    { "id": "climate", "name": "气候异常", "mitigatedBy": "power", "effect": { "resource": "fuel", "ratio": 0.12, "sanity": 4 } },
-    { "id": "aquifer", "name": "地下水枯竭", "mitigatedBy": "water", "effect": { "resource": "water", "ratio": 0.2 } },
-    { "id": "desertion", "name": "幸存者叛逃", "mitigatedBy": "recruiter", "effect": { "population": 1, "sanity": 3 } }
+    {
+      "id": "sandstorm",
+      "name": "沙暴",
+      "mitigatedBy": "warehouse",
+      "effect": {
+        "resource": "food",
+        "ratio": 0.08
+      }
+    },
+    {
+      "id": "rad_rain",
+      "name": "辐射雨",
+      "mitigatedBy": "water",
+      "effect": {
+        "resource": "water",
+        "ratio": 0.1
+      }
+    },
+    {
+      "id": "horde",
+      "name": "尸潮",
+      "mitigatedBy": "tower",
+      "effect": {
+        "resource": "parts",
+        "ratio": 0.07,
+        "sanity": 6
+      }
+    },
+    {
+      "id": "raiders",
+      "name": "掠夺者袭击",
+      "mitigatedBy": "tower",
+      "effect": {
+        "resource": "metal",
+        "ratio": 0.1
+      }
+    },
+    {
+      "id": "alien_patrol",
+      "name": "外星巡逻",
+      "mitigatedBy": "tower",
+      "effect": {
+        "resource": "electronics",
+        "ratio": 0.15
+      }
+    },
+    {
+      "id": "climate",
+      "name": "气候异常",
+      "mitigatedBy": "power",
+      "effect": {
+        "resource": "fuel",
+        "ratio": 0.12,
+        "sanity": 4
+      }
+    },
+    {
+      "id": "aquifer",
+      "name": "地下水枯竭",
+      "mitigatedBy": "water",
+      "effect": {
+        "resource": "water",
+        "ratio": 0.2
+      }
+    },
+    {
+      "id": "desertion",
+      "name": "幸存者叛逃",
+      "mitigatedBy": "recruiter",
+      "effect": {
+        "population": 1,
+        "sanity": 3
+      }
+    }
   ],
   "exclusive": {
     "easy": {
       "id": "neighbor_quarrel",
       "name": "邻里纠纷",
+      "desc": "两个邻居为了半桶水吵了一上午，最后谁也没分到。营地里的气氛被这件事搅得很糟，但物资一点没少。",
       "mitigatedBy": "recruiter",
-      "effect": {},
+      "effect": {
+        "morale": 10
+      },
       "teaches": "掉士气但不掉物资 —— 教玩家理解士气系统"
     },
     "standard": {
       "id": "convoy_lost",
       "name": "补给车队失联",
+      "desc": "约好送补给的车队没有出现。最后一条无线电里只说了半句话。你可以派人去找，也可以就当它丢了。",
       "mitigatedBy": "tower",
-      "effect": { "resource": "fuel", "ratio": 0.1 },
+      "effect": {},
       "teaches": "选择型事件 —— 教玩家做取舍"
     },
     "advanced": {
       "id": "signal_tower",
       "name": "信号塔启动",
+      "desc": "荒野里一座废弃的信号塔自己亮了起来。它在召唤什么东西，你得在它们到齐之前把塔拆了。",
       "mitigatedBy": "tower",
-      "effect": { "resource": "parts", "ratio": 0.15, "sanity": 8 },
+      "effect": {
+        "resource": "parts",
+        "ratio": 0.15,
+        "sanity": 8
+      },
       "teaches": "主动出击拆塔 —— 教玩家打主动仗"
     },
     "wasteland": {
       "id": "silent_tide",
       "name": "静默潮",
+      "desc": "没有什么征兆。一夜之间，食物坏了一大片，连罐头都没能幸免。废土不解释原因。",
       "mitigatedBy": "tower",
-      "effect": { "resource": "food", "ratio": 0.25, "sanity": 12 },
+      "effect": {
+        "resource": "food",
+        "ratio": 0.25,
+        "sanity": 12,
+        "morale": 15
+      },
       "teaches": "必有大损失 —— 教玩家认命"
     }
   }

@@ -1,14 +1,13 @@
 {
-  "version": "0.1.0-w1-placeholder",
-  "note": "W1 结构骨架。所有数值均为占位，非平衡结果。最终值由 sim/ 模拟器反推后回填（见 design/balance/数值骨架-v0.md 第 10 节 TBD 清单）。",
-
+  "version": "0.3.0",
+  "note": "全部规则常量。W1 为占位骨架；W2 把散落在代码里的数字收进来；W3–W7 补齐五条卡点、电力优先级、幸存者与士气、行动体力、战斗。代码里不得出现业务数值；改任何速率后必须重跑 node sim/runner.ts --days 1440 --seed 1234 --calibrate。",
   "time": {
     "realHoursPerGameDay": 1,
     "startDay": 1,
     "endgameTargetGameDays": 1440,
-    "note": "endgameTargetGameDays：一周目从开档到打穿旧世核心的目标游戏天数。现实 60 天 × 24 = 1440。三轴阈值由此天数反推（见 sim/runner.ts --calibrate）。"
+    "offlineThresholdMinutes": 15,
+    "note": "endgameTargetGameDays：一周目从开档到打穿旧世核心的目标游戏天数。现实 60 天 × 24 = 1440。三轴阈值由此天数反推。offlineThresholdMinutes：离开超过这个现实分钟数，按离线结算处理；更短的间隔按在线推进补算。"
   },
-
   "offline": {
     "baseCapHours": 8,
     "maxCapHours": 24,
@@ -17,17 +16,20 @@
     "minFactor": 0.6,
     "lossCap": 0.3,
     "lossRateFloor": 0.1,
-    "defenseMitigationMax": 0.7
+    "defenseMitigationMax": 0.7,
+    "recoveryWinMinRatio": 0.6,
+    "recoveryWinMaxRatio": 0.8,
+    "recoveryLossMorale": 5,
+    "note": "recoveryWinMinRatio / MaxRatio：追讨战获胜后夺回的损失比例区间，由战力差决定。"
   },
-
   "defense": {
     "note": "防御减免公式参数（W2 外置：原本硬编码在 disaster.ts）",
     "towerDivisor": 100,
     "towerCap": 0.6,
     "warehouseCap": 0.3,
-    "warehouseWeight": 0.5
+    "warehouseWeight": 0.5,
+    "sentryDefensePerSurvivor": 6
   },
-
   "difficulty": {
     "easy": {
       "bigDisasterEveryDays": 5,
@@ -54,16 +56,113 @@
       "deathRule": "permadeath_delete_save"
     }
   },
-
+  "death": {
+    "note": "战败倒下后的后果（A11 / 5.6）。capLossRatio：每个受影响属性的 cap 损失占 ceiling 的比例。tempDropHours：简单模式属性临时下降的游戏小时数。进阶模式的上限损失无法修回，并附带持续 debuffHours 游戏小时的 Debuff（提前用指定药剂可解除）。 倒下后在营地醒来，生命恢复到上限的 wakeUpHpRatio。 capLossFloorRatio：上限损失有底线，累计损失不超过自然上限的 1 − capLossFloorRatio，免得越倒越弱、再也爬不起来。",
+    "easy": {
+      "tempDropHours": 6,
+      "tempDropRatio": 0.3
+    },
+    "standard": {
+      "attributes": [
+        "health",
+        "combat"
+      ],
+      "capLossRatio": 0.08,
+      "capLossFloorRatio": 0.5
+    },
+    "advanced": {
+      "attributes": [
+        "health",
+        "combat",
+        "stamina"
+      ],
+      "capLossRatio": 0.12,
+      "debuffHours": 24,
+      "debuffEfficiency": 0.8,
+      "cureMedicine": "med_health",
+      "capLossFloorRatio": 0.5
+    },
+    "wasteland": {
+      "message": "档案已抹去。"
+    },
+    "wakeUpHpRatio": 0.3
+  },
+  "disasters": {
+    "note": "大灾变的流程参数。大灾变发生后在场 bigDisasterDays 天，期间区域威胁 × bigDisasterThreatMult，且不会再出现第二个大灾变。专属灾变：简单版掉士气不掉物资；标准版是选择型事件（见 convoy）；进阶版在 signalTowerDays 天内抬高区域威胁（击破 signalTowerEnemyByDepth 对应的中继器即解除，逾期按 signalTowerDeadlineLoss 受损）；废土末世版必有大损失。",
+    "bigDisasterDays": 1,
+    "exclusiveChance": 0.35,
+    "signalTowerDays": 5,
+    "signalTowerThreatMult": 1.25,
+    "convoy": {
+      "rescueCost": {
+        "food": 6,
+        "water": 6,
+        "fuel": 4
+      },
+      "successChance": 0.6,
+      "rewardFuel": 15,
+      "rewardCaps": 20,
+      "moraleSuccess": 8,
+      "moraleFail": -5,
+      "moraleAbandon": -8
+    },
+    "bigDisasterThreatMult": 1.3,
+    "signalTowerEnemyByDepth": {
+      "1": "scav_rival",
+      "2": "alien_drone",
+      "3": "alien_walker",
+      "4": "alien_hunter",
+      "5": "alien_warden"
+    },
+    "signalTowerDismantleReward": {
+      "caps": 15,
+      "parts": 5
+    },
+    "signalTowerDeadlineLoss": {
+      "resource": "parts",
+      "ratio": 0.15,
+      "sanity": 8
+    }
+  },
   "survival": {
+    "note": "五条卡点的速率与阈值。辐射每 radiationTierSize 点算一档。饥饿或口渴进入危险区：每天流失 starvationHealthLossPerDay × 生命上限；感染进入危险区：每天流失 infectionHealthLossPerDay × 生命上限。理智低于危机线时，每天有 sanityCrisisLossChance 的概率打翻储物，损失某项库存的 sanityCrisisLossRatio。",
     "hungerPerDay": 6,
     "thirstPerDay": 8,
     "hungerReliefPerDay": 2,
+    "fedRecoverPerDay": 30,
     "infectionPerPollutedDay": 3,
     "radiationPerRadDay": 5,
+    "injuryInfection": 4,
+    "injuryTrauma": 12,
+    "infectionPerAction": 1.5,
+    "radiationPerAction": 2.0,
+    "patrolExposureMult": 2.0,
+    "radiationNaturalDecayPerDay": 0.5,
+    "sanitySocialPerSurvivorPerDay": 0.3,
+    "medicalInfectionClearBonus": 0.5,
+    "infectionNaturalClearPerDay": 1,
+    "antibiotic": {
+      "cost": {
+        "medicine": 2
+      },
+      "reduce": 40
+    },
+    "radMedicine": {
+      "cost": {
+        "medicine": 3,
+        "chemicals": 2
+      },
+      "reduce": 50
+    },
+    "traumaMaxPenalty": 0.2,
+    "traumaHealPerDay": 3,
+    "traumaHealPerMedicalLevel": 3,
     "sanityPerDisaster": 8,
     "recoverSanityPerRadioDay": 4,
     "sanityPassiveRecoverRatio": 0.2,
+    "sanityIsolationPerDay": 0.5,
+    "sanitySocialMaxPerDay": 1.5,
+    "sanityMoraleLowPerDay": 1,
     "hungerEfficiencyPenaltyPer10": 0.12,
     "infectionHealPenaltyPer10": 0.15,
     "hungerPenaltyCap": 0.6,
@@ -72,37 +171,188 @@
     "startSanity": 100,
     "sanityDamageMitigationFactor": 0.5,
     "radiationCapLossPer25": 0.05,
+    "radiationTierSize": 25,
+    "resistCap": 0.8,
     "sanityWarnThreshold": 30,
-    "sanityCrisisThreshold": 15
+    "sanityCrisisThreshold": 15,
+    "sanityCrisisPenalty": 0.3,
+    "sanityCrisisLossChance": 0.3,
+    "sanityCrisisLossRatio": 0.06,
+    "healthRegenPerDayRatio": 0.25,
+    "starvationHealthLossPerDay": 0.2,
+    "infectionHealthLossPerDay": 0.1,
+    "staminaRegenPerHour": 15,
+    "thresholds": {
+      "trauma": {
+        "name": "创伤",
+        "warn": 40,
+        "danger": 70,
+        "warnTip": "找时间休整，或者建一座医疗站。",
+        "dangerTip": "休整或去医疗站，否则做什么都使不上全力。"
+      },
+      "infection": {
+        "name": "感染",
+        "warn": 30,
+        "danger": 60,
+        "warnTip": "伤口在发炎。抗生素或者医疗站能压下去。",
+        "dangerTip": "感染正在消耗你的生命，快用抗生素。"
+      },
+      "hunger": {
+        "name": "饥饿",
+        "warn": 40,
+        "danger": 70,
+        "warnTip": "营地的食物见底了。",
+        "dangerTip": "你正在挨饿，生命持续流失。"
+      },
+      "thirst": {
+        "name": "口渴",
+        "warn": 40,
+        "danger": 70,
+        "warnTip": "营地的水不够了。",
+        "dangerTip": "你渴得厉害，生命持续流失。"
+      },
+      "radiation": {
+        "name": "辐射",
+        "warn": 25,
+        "danger": 75,
+        "warnTip": "少在辐射区待着，或者吃抗辐射药。",
+        "dangerTip": "辐射正在压低你的全部属性上限，吃抗辐射药。"
+      }
+    }
   },
-
   "power": {
     "fuelPerPowerUnit": 0.05,
-    "underSupplyEfficiencyFloor": 0.35
+    "underSupplyEfficiencyFloor": 0.35,
+    "priority": [
+      "water",
+      "farm",
+      "medical",
+      "recruiter",
+      "radio",
+      "workshop"
+    ],
+    "note": "priority：电力不足时的供电顺序，排在后面的设施先被降载。发电站、哨塔、仓库不用电。"
   },
-
   "population": {
     "foodPerSurvivorPerDay": 2,
     "waterPerSurvivorPerDay": 2,
     "startPopulation": 1,
     "startMorale": 68,
-    "moraleDecayPerLoss": 5
+    "moraleDecayPerLoss": 5,
+    "capBase": 1,
+    "moraleLowThreshold": 40,
+    "moraleLowEfficiency": 0.6,
+    "moraleHighThreshold": 80,
+    "moraleHighEfficiency": 1.1,
+    "moraleDriftPerDay": 4,
+    "recruitChancePerDay": 0.4,
+    "recruitCostCaps": 25,
+    "upkeepShortMoraleHit": 2,
+    "fedMoraleTarget": 75,
+    "starvingMoraleTarget": 30,
+    "crowdedMoralePenaltyPerExtra": 6,
+    "note": "士气每天向目标值靠拢 moraleDriftPerDay 点。目标值由是否吃饱、是否拥挤、灾变损失决定。人口上限 = capBase + 招募所等级 × 2。"
   },
-
+  "economy": {
+    "upkeepShortEfficiency": 0.5,
+    "upkeepShortDays": 1,
+    "farmWaterPerLevel": 2,
+    "workshopScavengeBonusPerLevel": 0.25,
+    "note": "维护费付不起的设施，在 upkeepShortDays 天内按 upkeepShortEfficiency 的效率运转。农田每级每天消耗 farmWaterPerLevel 的水。",
+    "affixCapBase": 0.5,
+    "capacityBonusPerBaseStage": 0.25
+  },
   "scavenge": {
-    "note": "拾荒加成（W2 常量化：原本硬编码在 production.ts 里）",
+    "note": "（已由 economy.workshopScavengeBonusPerLevel 取代，保留仅为兼容旧存档与旧报告）",
     "bonusPerWorkshopLevel": 0.05
   },
-
+  "trade": {
+    "note": "前哨广播的行情。price 是每单位资源的瓶盖价，每天在 ±dailyVariance 内浮动。",
+    "pricePerUnit": {
+      "food": 2,
+      "water": 2,
+      "metal": 3,
+      "parts": 4,
+      "medicine": 12,
+      "fuel": 5,
+      "cloth": 3,
+      "electronics": 14,
+      "chemicals": 8
+    },
+    "buyMarkup": 1.25,
+    "sellRatio": 0.7,
+    "dailyVariance": 0.15,
+    "maxTradePerDay": 30
+  },
+  "combat": {
+    "note": "回合制自动战斗的结算参数。减伤 = 防御 / (防御 + defenseK × 攻击方攻击)，防御与攻击同比例增长，所以同样的战力差在任何阶段含义相同。atkPerPower：每点战力提供的每回合攻击。hpScalePerPowerRatio：战斗中的生命 = 生命属性 ×（1 +（总战力 / 属性战力 − 1）× 该系数），装备与变异带来的战力同样让你更耐打。reportLineMs：战报逐行显示的间隔毫秒数，保证一场战报在 10 秒内放完。",
+    "roundsMin": 3,
+    "roundsMax": 6,
+    "varianceMin": 0.85,
+    "varianceMax": 1.15,
+    "defenseK": 1.5,
+    "critChance": 0.08,
+    "critMult": 1.6,
+    "atkPerPower": 0.28,
+    "hpScalePerPowerRatio": 1.0,
+    "reportLineMs": 1400,
+    "note2": "atkPerPower：每点战力提供的每回合攻击。reportLineMs：战报逐行显示的间隔毫秒数，保证一场战报在 10 秒内放完。",
+    "drawMargin": 0.05,
+    "enemyCritFactor": 0.5,
+    "threatLowRatio": 0.7,
+    "threatHighRatio": 1.1,
+    "burstNote": "污染系变异：前 burstRounds 回合攻击 × burstAtkMult，之后 × lateAtkMult（见 mutations.json lines.pollution）。"
+  },
+  "tactics": {
+    "note": "战术预设（D2）。玩家只调整装备、变异与战术，战斗本身全自动。",
+    "list": [
+      {
+        "id": "balanced",
+        "name": "常规",
+        "desc": "不偏不倚，适合大多数遭遇。",
+        "atkMult": 1,
+        "defMult": 1,
+        "critBonus": 0
+      },
+      {
+        "id": "guard",
+        "name": "稳健",
+        "desc": "缩在掩体后面打。挨打更少，出手也更慢。",
+        "atkMult": 0.88,
+        "defMult": 1.35,
+        "critBonus": 0
+      },
+      {
+        "id": "rush",
+        "name": "猛攻",
+        "desc": "不管不顾地冲。打得更狠，也更挨打。",
+        "atkMult": 1.22,
+        "defMult": 0.8,
+        "critBonus": 0.02
+      },
+      {
+        "id": "guerrilla",
+        "name": "游击",
+        "desc": "打一枪换一个地方。暴击更高。",
+        "atkMult": 0.95,
+        "defMult": 1.05,
+        "critBonus": 0.1
+      }
+    ]
+  },
   "axisProgress": {
-    "note": "占位：三轴每日进度增量来源。基地轴用『设施等级 × 人口系数』避免等级封顶后进度停滞（v0.2 改动）。",
+    "note": "三轴进度增量来源。基地轴用『设施等级 × 人口系数』避免等级封顶后进度停滞。带 battle / expedition / dungeon / upgrade 的项是主动游玩带来的额外进度。",
     "survivalPerProductiveDay": 1.2,
     "survivalPerDisasterHandled": 2,
+    "survivalPerBattleWon": 1.5,
     "basePerFacilityLevel": 0.05,
     "basePerSurvivor": 0.15,
     "basePopCoupling": 0.08,
     "basePerDisasterHandled": 0.6,
+    "basePerUpgrade": 2,
     "explorePerScoutDay": 1.4,
-    "explorePerRegionCleared": 6
+    "explorePerRegionCleared": 6,
+    "explorePerExpedition": 12,
+    "explorePerDungeon": 20
   }
 }

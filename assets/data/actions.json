@@ -1,0 +1,82 @@
+{
+  "note": "玩家可主动发起的行动（在线 30% 的部分）。每次行动持续 durationSec 秒现实时间后结算，消耗 staminaCost 点体力；体力随游戏时间恢复（见 constants.json survival.staminaRegenPerHour）。行动结束后若设为重复，会自动再发起一次；体力不足时自动改为休整。",
+  "actions": [
+    {
+      "id": "scavenge",
+      "name": "拾荒",
+      "desc": "在当前区域的废墟里翻找还能用的东西。常见的物资大多从这里来。",
+      "durationSec": 15,
+      "staminaCost": 8,
+      "repeatable": true
+    },
+    {
+      "id": "patrol",
+      "name": "巡逻",
+      "desc": "主动找上区域里的麻烦。会打一场，赢了有战利品。",
+      "durationSec": 20,
+      "staminaCost": 12,
+      "repeatable": true
+    },
+    {
+      "id": "rest",
+      "name": "休整",
+      "desc": "包扎伤口，喘口气。恢复体力与少量生命，理智也稍微回来一点。",
+      "durationSec": 15,
+      "staminaCost": 0,
+      "staminaGain": 10,
+      "healthGainRatio": 0.04,
+      "sanityGain": 1,
+      "traumaRelief": 8,
+      "infectionRelief": 1,
+      "repeatable": true
+    },
+    {
+      "id": "listen",
+      "name": "收听电台",
+      "desc": "拧开那台用胶带缠着的手摇收音机。理智恢复得比干坐着快，偶尔还能听到有用的消息。",
+      "durationSec": 10,
+      "staminaCost": 2,
+      "repeatable": true,
+      "sanityGain": 2
+    }
+  ],
+  "restLines": [
+    "你把伤口重新包了一遍。绷带是旧的，手法是新的。",
+    "你靠着轮胎坐了一会儿，什么也没想。这很难得。",
+    "你煮了一壶看不出颜色的茶，喝下去之后觉得世界还行。",
+    "你睡了一小觉，梦见战前的超市。货架是满的，收银员不在。",
+    "你数了数罐头，又数了一遍。数字没变，但你安心了一点。"
+  ],
+  "scavenge": {
+    "note": "拾荒产出 = 资源表的每日拾荒量 × 当前区域产出倍率 × yieldRatio，再乘以采集效率。额外有几概率捡到装备或瓶盖。",
+    "yieldRatio": 0.5,
+    "gearDropChance": 0.04,
+    "capsMin": 0,
+    "capsMax": 2
+  },
+  "patrol": {
+    "note": "巡逻胜利后的战利品。gearDropChance 随区域深度再增加 gearDropBonusPerDepth。",
+    "gearDropChance": 0.1,
+    "gearDropBonusPerDepth": 0.02,
+    "capsMin": 2,
+    "capsMax": 5
+  },
+  "expedition": {
+    "note": "远征：派幸存者小队外出 daysMin–daysMax 个游戏日，出发时消耗补给，回来时带回战利品与情报。离线期间照常行进。",
+    "daysMin": 1,
+    "daysMax": 3,
+    "supplyPerSurvivor": {
+      "food": 4,
+      "water": 4
+    },
+    "fuelBase": 3,
+    "lootMultPerSurvivor": 0.6,
+    "intelMin": 1,
+    "intelMax": 3,
+    "injuryChance": 0.25
+  },
+  "listen": {
+    "note": "收听电台的理智收益按 recoverSanityPerRadioDay 结算；每天第一次收听还能看到当天的新播报。",
+    "intelChance": 0.25
+  }
+}

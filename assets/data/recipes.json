@@ -1,0 +1,73 @@
+{
+  "note": "配方链与逆向工程（门 2）。workshop 是制作所需的工坊等级；requires.reverseEngineering 为 true 的外星装备，必须先完成逆向工程研究（一次性支付 reverseEngineering.cost）。cost 的键可以是九种资源、瓶盖，或 gear.json materials 里的稀有材料。",
+
+  "reverseEngineering": {
+    "name": "逆向工程",
+    "workshopLevel": 3,
+    "cost": { "electronics": 20, "chemicals": 15, "alien_alloy": 3 },
+    "desc": "把捡来的外星残骸拆开、画图、再装回去。装回去之后它还会亮，这就是进步。"
+  },
+
+  "consumables": [
+    { "id": "antibiotic", "name": "抗生素", "use": "antibiotic", "desc": "生产日期看不清了。药效还在，勇气也需要。" },
+    { "id": "rad_medicine", "name": "抗辐射药", "use": "radMedicine", "desc": "抗辐射药，过期三年。药效还在，副作用也在。" },
+    { "id": "bandage", "name": "绷带", "use": "heal", "healRatio": 0.25, "desc": "洗得发白的床单撕成的。裹上它，伤口至少有了被认真对待的感觉。" },
+    { "id": "med_health", "name": "医疗包", "use": "restoreCap", "restores": "health", "desc": "战前医疗包。拉链拉开的时候发出很好听的声音，然后你就得开始缝了。" },
+    { "id": "med_stamina", "name": "营养膏", "use": "restoreCap", "restores": "stamina", "desc": "一管灰色的膏。标签上写着『牛肉味』，牛对此表示不知情。" },
+    { "id": "med_combat", "name": "战斗兴奋剂", "use": "restoreCap", "restores": "combat", "desc": "打完之后手会抖两个小时。打的时候不会。" },
+    { "id": "med_gather", "name": "提神剂", "use": "restoreCap", "restores": "gather", "desc": "闻起来像烧焦的咖啡。喝下去之后，连垃圾堆都显得眉清目秀。" },
+    { "id": "med_sanity", "name": "镇静剂", "use": "restoreCap", "restores": "sanity", "desc": "让你不再去想那些事。药效过去之后，那些事还在原地等你。" }
+  ],
+
+  "recipes": [
+    { "id": "r_pipe", "name": "制作：钢管", "gear": "pipe_steel", "workshop": 0, "cost": { "metal": 5 } },
+    { "id": "r_cap", "name": "制作：棒球帽", "gear": "cap_baseball", "workshop": 0, "cost": { "cloth": 3, "metal": 1 } },
+    { "id": "r_jacket", "name": "制作：帆布工装夹克", "gear": "jacket_canvas", "workshop": 0, "cost": { "cloth": 6 } },
+    { "id": "r_gloves_f", "name": "制作：露指手套", "gear": "gloves_fingerless", "workshop": 0, "cost": { "cloth": 3 } },
+    { "id": "r_sling", "name": "制作：弹弓", "gear": "sling", "workshop": 0, "cost": { "cloth": 2, "metal": 2 } },
+    { "id": "r_screwdriver", "name": "制作：十字螺丝刀", "gear": "screwdriver", "workshop": 0, "cost": { "metal": 3, "parts": 1 } },
+    { "id": "r_bag_w", "name": "制作：塑料编织袋", "gear": "bag_woven", "workshop": 0, "cost": { "cloth": 4 } },
+    { "id": "r_knife", "name": "制作：锉刀匕首", "gear": "knife_file", "workshop": 0, "cost": { "metal": 4 } },
+
+    { "id": "r_helmet_moto", "name": "制作：摩托车头盔", "gear": "helmet_moto", "workshop": 1, "cost": { "metal": 8, "parts": 4 } },
+    { "id": "r_armor_tire", "name": "制作：轮胎护甲", "gear": "armor_tire", "workshop": 1, "cost": { "cloth": 10, "metal": 6 } },
+    { "id": "r_gloves_weld", "name": "制作：焊工手套", "gear": "gloves_weld", "workshop": 1, "cost": { "cloth": 5, "parts": 3 } },
+    { "id": "r_crowbar", "name": "制作：撬棍", "gear": "crowbar", "workshop": 1, "cost": { "metal": 8 } },
+    { "id": "r_pack_hiking", "name": "制作：登山包", "gear": "pack_hiking", "workshop": 1, "cost": { "cloth": 8, "parts": 3 } },
+    { "id": "r_chain_caps", "name": "制作：瓶盖项链", "gear": "chain_caps", "workshop": 1, "cost": { "metal": 3, "caps": 10 } },
+
+    { "id": "r_axe_fire", "name": "制作：消防斧", "gear": "axe_fire", "workshop": 2, "cost": { "metal": 12, "parts": 5 } },
+    { "id": "r_gun_nail", "name": "制作：冲压钉枪", "gear": "gun_nail", "workshop": 2, "cost": { "metal": 12, "parts": 8, "chemicals": 2 } },
+    { "id": "r_watch_pocket", "name": "制作：不走的怀表", "gear": "watch_pocket", "workshop": 1, "cost": { "parts": 3, "electronics": 1 } },
+
+    { "id": "r_vest", "name": "修复：防弹背心", "gear": "vest_ballistic", "workshop": 2, "cost": { "prewar_part": 2, "cloth": 10, "parts": 8 } },
+    { "id": "r_sawnoff", "name": "修复：锯短霰弹枪", "gear": "sawnoff", "workshop": 2, "cost": { "prewar_part": 1, "metal": 12, "parts": 6 } },
+    { "id": "r_helm_riot", "name": "修复：战前防暴盔", "gear": "helm_riot", "workshop": 2, "cost": { "prewar_part": 1, "metal": 10 } },
+
+    { "id": "r_rifle", "name": "修复：战前突击步枪", "gear": "rifle_prewar", "workshop": 3, "cost": { "prewar_part": 3, "parts": 15, "metal": 10 } },
+    { "id": "r_gloves_tactical", "name": "修复：战术手套", "gear": "gloves_tactical", "workshop": 3, "cost": { "prewar_part": 1, "cloth": 6, "parts": 4 } },
+    { "id": "r_watch_smart", "name": "修复：战前智能手表", "gear": "watch_smart", "workshop": 3, "cost": { "prewar_part": 1, "electronics": 3 } },
+    { "id": "r_multitool", "name": "修复：战前多功能工具", "gear": "multitool", "workshop": 3, "cost": { "prewar_part": 2, "parts": 10, "metal": 8 } },
+    { "id": "r_pack_tactical", "name": "修复：战术背囊", "gear": "pack_tactical", "workshop": 3, "cost": { "prewar_part": 1, "cloth": 12, "parts": 6 } },
+    { "id": "r_cutter", "name": "修复：等离子切割器", "gear": "cutter_plasma", "workshop": 3, "cost": { "prewar_part": 3, "parts": 20, "electronics": 5, "isotope_cell": 1 } },
+    { "id": "r_suit_lead", "name": "修复：铅衬防护服", "gear": "suit_lead", "workshop": 3, "cost": { "prewar_part": 3, "metal": 25, "isotope_cell": 1 } },
+
+    { "id": "ra_helm", "name": "逆向：外星骨甲盔", "gear": "helm_chitin", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 2, "prewar_part": 1 } },
+    { "id": "ra_carapace", "name": "逆向：外星几丁质胸甲", "gear": "carapace_alien", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 4, "prewar_part": 2 } },
+    { "id": "ra_gloves", "name": "逆向：外星肌腱护手", "gear": "gloves_tendon", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 2, "prewar_part": 1 } },
+    { "id": "ra_blade", "name": "逆向：外星相位刃", "gear": "blade_phase", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 5, "isotope_cell": 2 } },
+    { "id": "ra_pistol", "name": "逆向：外星脉冲手枪", "gear": "pulse_pistol", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 4, "electronics": 10 } },
+    { "id": "ra_shard", "name": "逆向：外星共振片", "gear": "shard_resonant", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 2, "electronics": 4 } },
+    { "id": "ra_dissolver", "name": "逆向：外星解离器", "gear": "dissolver", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 3, "prewar_part": 2 } },
+    { "id": "ra_pack", "name": "逆向：外星空间囊", "gear": "pack_spatial", "workshop": 3, "reverseEngineering": true, "cost": { "alien_alloy": 3, "cloth": 10 } },
+
+    { "id": "c_antibiotic", "name": "调制：抗生素", "item": "antibiotic", "qty": 1, "workshop": 1, "cost": { "medicine": 2, "chemicals": 1 } },
+    { "id": "c_rad_medicine", "name": "调制：抗辐射药", "item": "rad_medicine", "qty": 1, "workshop": 1, "cost": { "medicine": 2, "chemicals": 2 } },
+    { "id": "c_bandage", "name": "制作：绷带", "item": "bandage", "qty": 2, "workshop": 0, "cost": { "cloth": 2 } },
+    { "id": "c_med_health", "name": "调制：医疗包", "item": "med_health", "qty": 1, "workshop": 1, "cost": { "medicine": 3, "cloth": 1 } },
+    { "id": "c_med_stamina", "name": "调制：营养膏", "item": "med_stamina", "qty": 1, "workshop": 1, "cost": { "food": 5, "chemicals": 1 } },
+    { "id": "c_med_combat", "name": "调制：战斗兴奋剂", "item": "med_combat", "qty": 1, "workshop": 2, "cost": { "medicine": 2, "chemicals": 2 } },
+    { "id": "c_med_gather", "name": "调制：提神剂", "item": "med_gather", "qty": 1, "workshop": 1, "cost": { "medicine": 1, "chemicals": 1, "water": 2 } },
+    { "id": "c_med_sanity", "name": "调制：镇静剂", "item": "med_sanity", "qty": 1, "workshop": 1, "cost": { "medicine": 2, "chemicals": 1 } }
+  ]
+}

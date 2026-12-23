@@ -52,6 +52,7 @@ assets/shaders/
 sim/out/
 sim/.tmp/
 sim/baselines/local-*
+sim/baselines/standard-1440.json
 
 # ---------- 临时文件 ----------
 *.tmp

@@ -1,0 +1,112 @@
+{
+  "note": "变异双槽（W5 / 门 2）。两枚不可相同；同系集满 2 槽时各乘 setBonusMultiplier（见 items.json variants）。",
+  "lines": {
+    "pollution": {
+      "name": "污染系",
+      "origin": "外星生物污染",
+      "burstRounds": 2,
+      "burstAtkMult": 1.3,
+      "lateAtkMult": 0.9,
+      "sanityPerDay": -1,
+      "moralePenalty": 4,
+      "dropFromClasses": [
+        "mutant",
+        "alien"
+      ],
+      "dropChance": 0.12
+    },
+    "radiation": {
+      "name": "辐射系",
+      "origin": "核辐射",
+      "hpBonusRatio": 0.15,
+      "healthDrainPerDay": 3,
+      "radResist": 0.3,
+      "dropFromDepths": 3,
+      "dropChance": 0.1,
+      "note": "辐射系样本来自深度不低于 dropFromDepths 的区域（辐射雨、废料堆），在拾荒时有机率取得。"
+    }
+  },
+  "list": [
+    {
+      "id": "p_gland",
+      "line": "pollution",
+      "tier": 1,
+      "name": "觉醒腺体",
+      "power": 28,
+      "desc": "脖子上鼓起一个会发烫的小包。压力大的时候它先知道。"
+    },
+    {
+      "id": "p_fiber",
+      "line": "pollution",
+      "tier": 2,
+      "name": "过载肌纤维",
+      "power": 58,
+      "desc": "肌肉在前两下里能爆发出三倍的力气，之后酸得像泡在醋里。"
+    },
+    {
+      "id": "p_pheromone",
+      "line": "pollution",
+      "tier": 3,
+      "name": "信息素腺",
+      "power": 130,
+      "desc": "变异生物现在闻到你会让路。人类闻到你会绕路。"
+    },
+    {
+      "id": "p_mass",
+      "line": "pollution",
+      "tier": 4,
+      "name": "再生质块",
+      "power": 155,
+      "desc": "伤口愈合得很快，新长出来的皮肤颜色有点陌生。"
+    },
+    {
+      "id": "p_eye",
+      "line": "pollution",
+      "tier": 5,
+      "name": "深渊之眼",
+      "power": 260,
+      "desc": "额头上多了一只眼睛。它看得比你远，也看得比你不想看的东西多。"
+    },
+    {
+      "id": "r_skin",
+      "line": "radiation",
+      "tier": 1,
+      "name": "辐食性皮肤",
+      "power": 28,
+      "desc": "晒一点辐射反而精神。医生说这不叫健康，这叫习惯。"
+    },
+    {
+      "id": "r_marrow",
+      "line": "radiation",
+      "tier": 2,
+      "name": "骨髓硬化",
+      "power": 58,
+      "desc": "骨头更难打断，血也造得更慢。划算与否取决于你多常挨打。"
+    },
+    {
+      "id": "r_gamma",
+      "line": "radiation",
+      "tier": 3,
+      "name": "伽马代谢",
+      "power": 130,
+      "desc": "身体学会了吃辐射。代价是每个月掉一颗牙，你已经有了一套排序方法。"
+    },
+    {
+      "id": "r_retina",
+      "line": "radiation",
+      "tier": 4,
+      "name": "光蚀视网膜",
+      "power": 155,
+      "desc": "黑暗里看得一清二楚。代价是看着太阳会疼，不过太阳早就没那么亮了。"
+    },
+    {
+      "id": "r_heart",
+      "line": "radiation",
+      "tier": 5,
+      "name": "半衰之心",
+      "power": 260,
+      "desc": "心脏跳动时盖革计数器会跟着响。医生听完沉默了很久，最后只说了句『节哀』。"
+    }
+  ],
+  "confirmWarning": "变异不可卸下。装上之后，它就是你的一部分了。"
+}

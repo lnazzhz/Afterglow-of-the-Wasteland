@@ -1,16 +1,20 @@
 {
   "name": "wasteland-idle",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "废土题材文字放置游戏（门 1a 开发中）",
+  "description": "废土余晖：废土题材文字放置游戏（TypeScript + Vue 3）",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "sim": "node sim/runner.ts",
-    "selftest": "node sim/selftest.ts"
+    "selftest": "node sim/selftest.ts",
+    "validate": "node sim/validate.ts",
+    "calibrate": "node sim/runner.ts --days 1440 --seed 1234 --calibrate",
+    "typecheck": "vue-tsc --noEmit",
+    "release": "vite build -c vite.release.config.ts"
   },
   "dependencies": {
     "pinia": "^2.3.0",
@@ -18,9 +22,11 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^5.2.1",
     "typescript": "^5.7.2",
     "vite": "^6.0.7",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^2.1.8",
     "vue-tsc": "^2.2.0"
   }

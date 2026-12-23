@@ -1,0 +1,50 @@
+{
+  "note": "成就。id 在代码里对应一个判定条件（src/core/save/archive.ts），这里只放给人看的名字和说明。",
+  "list": [
+    {
+      "id": "first_blood",
+      "name": "第一滴血",
+      "desc": "打赢第一场遭遇。"
+    },
+    {
+      "id": "scrap_king",
+      "name": "拾荒王的王座空了",
+      "desc": "打通拾荒王的废车场。"
+    },
+    {
+      "id": "mutated",
+      "name": "不再是原来的人",
+      "desc": "装上第一枚变异。"
+    },
+    {
+      "id": "crowd",
+      "name": "不止一个人",
+      "desc": "营地人口达到 5 人。"
+    },
+    {
+      "id": "tinkerer",
+      "name": "把它装回去，它还亮",
+      "desc": "完成逆向工程。"
+    },
+    {
+      "id": "halfway",
+      "name": "走到一半",
+      "desc": "任意一条轴到达第 3 段。"
+    },
+    {
+      "id": "collector",
+      "name": "破烂收藏家",
+      "desc": "见过 20 种不同的装备。"
+    },
+    {
+      "id": "afterglow",
+      "name": "余晖",
+      "desc": "打穿旧世核心。"
+    },
+    {
+      "id": "hundred_days",
+      "name": "第 100 天",
+      "desc": "活到第 100 个游戏日。"
+    }
+  ]
+}

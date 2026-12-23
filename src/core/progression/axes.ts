@@ -6,6 +6,9 @@
  */
 
 import type { AxesTable, AxisDef, AxisStage } from '../types.ts'
+import type { AttrBag } from '../attributes/attributes.ts'
+import { ceilingFor, clampAttr } from '../attributes/attributes.ts'
+import type { AttributesTable } from '../types.ts'
 
 export interface AxisSnapshot {
   id: string
@@ -62,4 +65,41 @@ export function reachedStage(axis: AxisDef, before: number, after: number): Axis
   const s0 = stageOf(axis, before)
   const s1 = stageOf(axis, after)
   return s1.id > s0.id ? s1 : null
+}
+
+/** 玩家的成长阶段 = 三条轴里最低的那一段。短板决定成长，逼玩家三条线都照顾 */
+export function playerStage(table: AxesTable, progress: Record<string, number>): number {
+  let lowest = Infinity
+  for (const axis of table.axes) {
+    lowest = Math.min(lowest, stageOf(axis, progress[axis.id] ?? 0).id)
+  }
+  return Number.isFinite(lowest) ? lowest : 1
+}
+
+/**
+ * 阶段跃迁时的成长：把「新增的那一段上限」直接补到 cap 与 cur 上。
+ * 之前因为倒下而损失的上限不在新增的范围里，所以不会被顺带修好（A11）。
+ */
+export function growOnStageUp(bag: AttrBag, attrs: AttributesTable, from: number, to: number): void {
+  for (const def of attrs.attributes) {
+    const pair = bag[def.id]
+    if (!pair) continue
+    const gain = ceilingFor(def, to, attrs) - ceilingFor(def, from, attrs)
+    if (gain <= 0) continue
+    bag[def.id] = clampAttr({ ...pair, cap: pair.cap + gain, cur: pair.cur + gain })
+  }
+}
+
+/**
+ * 「下一阶段还差什么」的具体条目（C7）。
+ * 不给百分比，只说清楚还差多少进度点，以及这些点最常从哪里来。
+ */
+export function gapItems(table: AxesTable, axisId: string, progress: number): { text: string; amount: number }[] {
+  const ap = table.gapSources?.[axisId]
+  const axis = table.axes.find((a) => a.id === axisId)
+  if (!axis) return []
+  const snap = snapshot(axis, progress)
+  if (snap.maxed || snap.gap === null) return []
+  const gap = snap.gap
+  return (ap ?? []).map((g) => ({ text: g.text, amount: Math.max(1, Math.ceil(gap / g.perDay)) }))
 }

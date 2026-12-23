@@ -4,6 +4,8 @@
  */
 
 import type { Tables } from '../types.ts'
+import { REQUIRED_NUMBERS } from './required-constants.ts'
+import { validateContentTables } from './validate-content.ts'
 
 export interface Issue {
   table: string
@@ -32,6 +34,20 @@ export function validateTables(t: Tables): Issue[] {
   if (!c || typeof c !== 'object') {
     add('constants', '', '缺失或不是对象')
     return issues
+  }
+  // 规则常量一个都不能少：逐个检查 REQUIRED_NUMBERS 列出的路径都是有限数字
+  for (const path of REQUIRED_NUMBERS) {
+    let node: unknown = c
+    for (const key of path.split('.')) {
+      const index = key.match(/^(.*)\[(\d+)\]$/)
+      if (index) {
+        const arr = (node as Record<string, unknown> | undefined)?.[index[1]]
+        node = Array.isArray(arr) ? arr[Number(index[2])] : undefined
+      } else {
+        node = node && typeof node === 'object' ? (node as Record<string, unknown>)[key] : undefined
+      }
+    }
+    if (!isFiniteNumber(node)) add('constants', path, '缺失或不是数字（改了 constants.json 之后请重新运行 node scripts/gen-required-constants.ts）')
   }
   if (!c.time || !isFiniteNumber(c.time.realHoursPerGameDay) || c.time.realHoursPerGameDay <= 0) {
     add('constants', 'time.realHoursPerGameDay', '必须是正数')
@@ -335,6 +351,13 @@ export function validateTables(t: Tables): Issue[] {
         add('items', 'parts.scrapYieldRatio', '必须在 [0,1]')
       }
     }
+  }
+
+  // ---------- W3–W7 新增的内容表 ----------
+  try {
+    issues.push(...validateContentTables(t))
+  } catch (err) {
+    add('content', '', `内容表结构损坏，无法完成校验：${err instanceof Error ? err.message : String(err)}`)
   }
 
   return issues

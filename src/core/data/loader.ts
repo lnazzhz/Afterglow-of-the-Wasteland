@@ -32,19 +32,44 @@ function readJson<T>(src: TableSources, path: string): T {
   }
 }
 
-export function loadTables(src: TableSources, baseDir = 'assets/data'): LoadResult {
-  const join = (name: string) => `${baseDir}/${name}.json`
+/** 全部数据表的名字。Node 端按它读文件，浏览器端按它做静态导入，两边用同一份清单 */
+export const TABLE_NAMES = [
+  'constants',
+  'resources',
+  'facilities',
+  'axes',
+  'loot',
+  'attributes',
+  'items',
+  'disasters',
+  'actions',
+  'gear',
+  'mutations',
+  'enemies',
+  'regions',
+  'survivors',
+  'recipes',
+  'quests',
+  'radio',
+  'achievements',
+] as const
 
-  const tables: Tables = {
-    constants: readJson(src, join('constants')),
-    resources: readJson(src, join('resources')),
-    facilities: readJson(src, join('facilities')),
-    axes: readJson(src, join('axes')),
-    loot: readJson(src, join('loot')),
-    attributes: readJson(src, join('attributes')),
-    items: readJson(src, join('items')),
-    disasters: readJson(src, join('disasters')),
+export type TableName = (typeof TABLE_NAMES)[number]
+
+/** 把已经解析好的各张表拼成 Tables 并校验。浏览器端走静态导入时用它 */
+export function assembleTables(raw: Record<string, unknown>, baseDir = 'assets/data'): LoadResult {
+  const missing = TABLE_NAMES.filter((name) => raw[name] === undefined || raw[name] === null)
+  if (missing.length > 0) {
+    throw new Error(`缺少数据表：${missing.map((m) => `${baseDir}/${m}.json`).join('、')}`)
   }
-
+  const tables = Object.fromEntries(TABLE_NAMES.map((name) => [name, raw[name]])) as unknown as Tables
   return { tables, issues: validateTables(tables) }
+}
+
+export function loadTables(src: TableSources, baseDir = 'assets/data'): LoadResult {
+  const raw: Record<string, unknown> = {}
+  for (const name of TABLE_NAMES) {
+    raw[name] = readJson(src, `${baseDir}/${name}.json`)
+  }
+  return assembleTables(raw, baseDir)
 }

@@ -1,0 +1,434 @@
+{
+  "note": "主线任务链、副本与结局（W7 / 门 2）。main 是按顺序推进的任务，每条只有一个目标；clear_dungeon 类型的目标对应 dungeons 里 kind 为 main 的副本。主线副本只能通关一次并给独特奖励；支线副本用情报解锁，可以重复进入。objective.type 的取值：equip_slot（某槽位已装备）、win_battle（累计获胜次数）、rest（休整次数）、facility（指定设施达到等级）、facilities（多座设施都达到等级）、listen（收听电台次数）、power（个人战力）、population（营地人口）、clear_dungeon（通关指定副本）。",
+  "intro": {
+    "title": "第 1 天 · 近郊",
+    "lines": [
+      "这里是废土。战前的世界在一场没人说得清的灾难里结束了，只留下生锈的汽车、塌了一半的楼，和一些不太对劲的邻居。",
+      "你是幸存者之一。你没有名字，至少现在还没有，在废土上，名字是一种奢侈品。",
+      "你蹲在一间废车棚里，外面有动静。天快黑了，风里带着铁锈和别的什么味道。",
+      "脚边有一根钢管。它不新，也不漂亮，但它够长，也够硬。",
+      "先活下去。其他的，明天再说。"
+    ],
+    "skipLabel": "跳过播报"
+  },
+  "main": [
+    {
+      "id": "q_pipe",
+      "title": "捡起那根钢管",
+      "brief": "脚边就有一根。在废土上，犹豫的人先挨打。",
+      "objective": {
+        "type": "equip_slot",
+        "slot": "primary"
+      },
+      "reward": {
+        "caps": 5
+      }
+    },
+    {
+      "id": "q_bug",
+      "title": "有不速之客",
+      "brief": "车棚外面传来的动静不是风。出去看看，带上钢管。",
+      "objective": {
+        "type": "win_battle",
+        "count": 1,
+        "enemy": "mutant_bug"
+      },
+      "reward": {
+        "caps": 6,
+        "resources": {
+          "food": 4
+        }
+      }
+    },
+    {
+      "id": "q_shed",
+      "title": "钻回废车棚",
+      "brief": "打完了。包扎一下，喘口气，把这地方当成家。",
+      "objective": {
+        "type": "rest",
+        "count": 1
+      },
+      "reward": {
+        "resources": {
+          "metal": 20,
+          "parts": 10
+        }
+      }
+    },
+    {
+      "id": "q_power",
+      "title": "先把灯点起来",
+      "brief": "发电站还剩半箱油。有了电，别的东西才转得起来。",
+      "objective": {
+        "type": "facility",
+        "id": "power",
+        "level": 1
+      },
+      "reward": {
+        "caps": 10
+      }
+    },
+    {
+      "id": "q_foodwater",
+      "title": "人是要吃饭喝水的",
+      "brief": "农田和净水站都得搭起来。饿着肚子的幸存者不叫幸存者。",
+      "objective": {
+        "type": "facilities",
+        "ids": [
+          "farm",
+          "water"
+        ],
+        "level": 1
+      },
+      "reward": {
+        "resources": {
+          "medicine": 4
+        }
+      }
+    },
+    {
+      "id": "q_radio",
+      "title": "听点人声",
+      "brief": "角落里那台手摇收音机还能响。听一听，确认这个世界上除了你还有别人。",
+      "objective": {
+        "type": "listen",
+        "count": 1
+      },
+      "reward": {
+        "caps": 8,
+        "intel": 1
+      }
+    },
+    {
+      "id": "q_dungeon1",
+      "title": "拾荒王的废车场",
+      "brief": "近郊最大的那片废车场被一个自称拾荒王的人占了。他想当王，总得先过你这一关。",
+      "objective": {
+        "type": "clear_dungeon",
+        "dungeonId": "md_scrap_yard"
+      },
+      "reward": {
+        "intel": 2
+      }
+    },
+    {
+      "id": "q_workshop",
+      "title": "搭个工坊",
+      "brief": "光靠捡不行。你得有一张桌子，能把捡来的东西变成能用的东西。",
+      "objective": {
+        "type": "facility",
+        "id": "workshop",
+        "level": 1
+      },
+      "reward": {
+        "resources": {
+          "parts": 15
+        }
+      }
+    },
+    {
+      "id": "q_city",
+      "title": "往城里走",
+      "brief": "近郊的东西快被捡光了。城区的战前遗物更多，麻烦也更多。",
+      "objective": {
+        "type": "power",
+        "value": 150,
+        "depth": 2
+      },
+      "reward": {
+        "caps": 30
+      }
+    },
+    {
+      "id": "q_dungeon2",
+      "title": "当铺的金库",
+      "brief": "那家当铺的老板跑了，金库还在。钥匙在一个还在上班的看守手里。",
+      "objective": {
+        "type": "clear_dungeon",
+        "dungeonId": "md_pawnshop"
+      },
+      "reward": {
+        "materials": {
+          "prewar_part": 2
+        },
+        "intel": 3
+      }
+    },
+    {
+      "id": "q_recruit",
+      "title": "一个人的营地不算聚落",
+      "brief": "招募所立起来之后，会有人来投奔。人多了嘴也多，但你得承认，晚上有别人在打呼噜，是件让人安心的事。",
+      "objective": {
+        "type": "population",
+        "value": 2
+      },
+      "reward": {
+        "resources": {
+          "cloth": 10
+        },
+        "caps": 20
+      }
+    },
+    {
+      "id": "q_industrial",
+      "title": "机器还在转",
+      "brief": "工业带的管道里还有压力。那里有你要的东西，也有守着那些东西的东西。",
+      "objective": {
+        "type": "power",
+        "value": 260,
+        "depth": 3
+      },
+      "reward": {
+        "caps": 40
+      }
+    },
+    {
+      "id": "q_dungeon3",
+      "title": "自来水厂的母巢",
+      "brief": "全城的水都从这座厂里流出来。现在它归一只被大家叫作巢母的东西管。",
+      "objective": {
+        "type": "clear_dungeon",
+        "dungeonId": "md_waterworks"
+      },
+      "reward": {
+        "resources": {
+          "medicine": 6
+        },
+        "materials": {
+          "isotope_cell": 1
+        }
+      }
+    },
+    {
+      "id": "q_radzone",
+      "title": "越过辐射线",
+      "brief": "辐射区后面立着一座塔，每天晚上都在闪。前哨广播说，进去过的人没有出来过。",
+      "objective": {
+        "type": "power",
+        "value": 420,
+        "depth": 4
+      },
+      "reward": {
+        "caps": 60
+      }
+    },
+    {
+      "id": "q_dungeon4",
+      "title": "尖塔上的灯",
+      "brief": "信号塔是外星造物留在这座城市里的一只眼睛。把它闭上，你才能看见后面那座东西的真面目。",
+      "objective": {
+        "type": "clear_dungeon",
+        "dungeonId": "md_spire"
+      },
+      "reward": {
+        "materials": {
+          "alien_alloy": 3
+        },
+        "intel": 8
+      }
+    },
+    {
+      "id": "q_core",
+      "title": "旧世核心",
+      "brief": "城市正中央那座发光的东西。所有人都见过，没有人进去过。你是最后一个还在往那边看的人。",
+      "objective": {
+        "type": "power",
+        "value": 640,
+        "depth": 5
+      },
+      "reward": {
+        "caps": 80
+      }
+    },
+    {
+      "id": "q_final",
+      "title": "余晖",
+      "brief": "进去。弄清楚这一切是为什么。然后决定要不要出来。",
+      "objective": {
+        "type": "clear_dungeon",
+        "dungeonId": "md_core"
+      },
+      "reward": {}
+    }
+  ],
+  "dungeons": [
+    {
+      "id": "md_scrap_yard",
+      "kind": "main",
+      "depth": 1,
+      "name": "拾荒王的废车场",
+      "desc": "几百辆废车摞成的小山。拾荒王住在山顶上，靠收集别人的东西为生。",
+      "encounters": [
+        "scav_rival",
+        "boss_scrap_king"
+      ],
+      "reward": {
+        "caps": 30,
+        "gear": "helmet_moto",
+        "gearRarity": "green"
+      }
+    },
+    {
+      "id": "md_pawnshop",
+      "kind": "main",
+      "depth": 2,
+      "name": "当铺的金库",
+      "desc": "卷帘门后面是一整面墙的货架。金库在最里面，看守坐在金库门口的一张藤椅上。",
+      "encounters": [
+        "raider_scout",
+        "boss_hoarder"
+      ],
+      "reward": {
+        "caps": 60,
+        "gear": "vest_ballistic",
+        "gearRarity": "green"
+      }
+    },
+    {
+      "id": "md_waterworks",
+      "kind": "main",
+      "depth": 3,
+      "name": "自来水厂的母巢",
+      "desc": "蓄水池的水面上漂着一层绿色的膜。巢母就在膜下面，等着。",
+      "encounters": [
+        "mutant_bloater",
+        "boss_broodmother"
+      ],
+      "reward": {
+        "caps": 100,
+        "gear": "multitool",
+        "gearRarity": "blue"
+      }
+    },
+    {
+      "id": "md_spire",
+      "kind": "main",
+      "depth": 4,
+      "name": "尖塔上的灯",
+      "desc": "信号塔有四十层，没有楼梯。外星造物不需要楼梯。你带了一根很长的绳子。",
+      "encounters": [
+        "alien_hunter",
+        "boss_spire_guard"
+      ],
+      "reward": {
+        "caps": 160,
+        "gear": "suit_lead",
+        "gearRarity": "blue"
+      }
+    },
+    {
+      "id": "md_core",
+      "kind": "main",
+      "depth": 5,
+      "name": "旧世核心",
+      "desc": "核心的入口比你想的要小。一个足够一个人走进去的门。它好像从一开始就在等你。",
+      "encounters": [
+        "alien_warden",
+        "boss_core_mind"
+      ],
+      "reward": {
+        "caps": 300
+      }
+    },
+    {
+      "id": "sd_subway",
+      "kind": "side",
+      "depth": 1,
+      "name": "塌了一半的地铁站",
+      "intelCost": 2,
+      "desc": "售票亭还在，闸机也还在。没有车。",
+      "encounters": [
+        "mutant_rat",
+        "boss_rat_king"
+      ],
+      "reward": {
+        "caps": 18,
+        "resources": {
+          "electronics": 2
+        }
+      }
+    },
+    {
+      "id": "sd_vault",
+      "kind": "side",
+      "depth": 2,
+      "name": "前哨的地下金库",
+      "intelCost": 3,
+      "desc": "前哨广播提到过的一处废弃银行。广播没提的是，里面还有人在值班。",
+      "encounters": [
+        "raider_scout",
+        "boss_vault_keeper"
+      ],
+      "reward": {
+        "caps": 45,
+        "resources": {
+          "medicine": 3
+        }
+      }
+    },
+    {
+      "id": "sd_refinery",
+      "kind": "side",
+      "depth": 3,
+      "name": "废弃炼油厂",
+      "intelCost": 5,
+      "desc": "储油罐里还有油，也还有别的东西。它在吃油。",
+      "encounters": [
+        "mutant_bloater",
+        "boss_refinery_flame"
+      ],
+      "reward": {
+        "caps": 70,
+        "resources": {
+          "fuel": 20,
+          "chemicals": 10
+        }
+      }
+    },
+    {
+      "id": "sd_well",
+      "kind": "side",
+      "depth": 4,
+      "name": "辐射井",
+      "intelCost": 8,
+      "desc": "一口很深的井。盖革计数器对着井口会叫得像要断气。",
+      "encounters": [
+        "mutant_abomination",
+        "boss_well_thing"
+      ],
+      "reward": {
+        "caps": 120,
+        "materials": {
+          "isotope_cell": 2
+        }
+      }
+    }
+  ],
+  "ending": {
+    "title": "余晖",
+    "victory": [
+      "核心的光暗了下去。那个声音在你脑子里说了最后一句话：『谢谢你替我看完。』",
+      "你不确定它是什么意思。你走出门的时候，天正好在暗下来，旧世核心发出的那种光慢慢变成了真正的晚霞的颜色。",
+      "城市还是那座城市，废墟还是那些废墟。但今晚的光和昨天不太一样。",
+      "你回到了营地。有人在做饭，有人在抱怨，收音机里老独眼正在念一则寻猫启事。",
+      "你活下来了。在废土上，这就是结局。"
+    ],
+    "choices": {
+      "newGamePlus": {
+        "label": "开始新周目",
+        "desc": "带着这一周目的档案重新开始。档案只记录你做过的事，不会让新的旅程变得更容易。"
+      },
+      "freeMode": {
+        "label": "继续生活",
+        "desc": "留在废土上。这里已经是你的家了，什么时候想重新开始都可以。"
+      }
+    },
+    "gameOver": {
+      "title": "档案已抹去",
+      "lines": [
+        "你倒下了。废土没有为你举行仪式。",
+        "档案里记下了你到过的地方和捡到过的东西。下一个走到这里的人，也许会看到它们。"
+      ]
+    }
+  }
+}
