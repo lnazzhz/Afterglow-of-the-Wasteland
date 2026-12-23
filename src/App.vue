@@ -232,16 +232,17 @@ function exportToFile(): void {
       </div>
     </div>
 
-    <!-- 导入存档 -->
-    <div v-if="importOpen" class="overlay">
-      <div class="modal">
-        <h2>导入存档</h2>
-        <p class="small">把之前导出的存档文本粘贴到这里。它会覆盖当前进度。</p>
-        <textarea v-model="importText" placeholder='{"version":"1.0.0" ...}' style="width: 100%"></textarea>
-        <div class="actions">
-          <button class="primary" @click="doImport()">读入</button>
-          <button @click="importOpen = false">取消</button>
-        </div>
+  </div>
+
+  <!-- 导入存档：挂在根层级，标题画面和游戏画面都要能用 -->
+  <div v-if="importOpen" class="overlay">
+    <div class="modal">
+      <h2>导入存档</h2>
+      <p class="small">把之前导出的存档文本粘贴到这里。它会覆盖当前进度。</p>
+      <textarea v-model="importText" placeholder='{"version":"1.0.0" ...}' style="width: 100%"></textarea>
+      <div class="actions">
+        <button class="primary" @click="doImport()">读入</button>
+        <button @click="importOpen = false">取消</button>
       </div>
     </div>
   </div>

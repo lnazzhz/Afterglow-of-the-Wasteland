@@ -6,6 +6,39 @@ import { availableStations, currentStation, dailyLine } from '../../core/radio/r
 const store = useGameStore()
 const s = computed(() => store.state)
 const tab = ref<'stations' | 'archive' | 'settings'>('stations')
+const exportText = ref('')
+const exportOpen = ref(false)
+
+/** 把存档文本带出去：优先直接复制到剪贴板，失败（无权限/旧协议）就弹出文本框手动复制 */
+async function doExport(): Promise<void> {
+  exportText.value = store.exportSave()
+  try {
+    await navigator.clipboard.writeText(exportText.value)
+    window.alert('存档文本已复制到剪贴板。把它粘贴到微信、备忘录或新设备即可。')
+  } catch {
+    exportOpen.value = true
+  }
+}
+
+async function copyFromBox(): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(exportText.value)
+    window.alert('已复制到剪贴板。')
+    exportOpen.value = false
+  } catch {
+    window.alert('复制失败。请手动全选上面的文本复制。')
+  }
+}
+
+function doExportFile(): void {
+  const blob = new Blob([store.exportSave()], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `废土余晖-第${store.clock.day}天.json`
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 const stations = computed(() => {
   const st = s.value
@@ -177,8 +210,13 @@ function actListen(): void {
             存档每 30 秒自动写一次，也在切走标签页和关掉页面时写。导出的文本拿到任何一台设备都能接着玩。
           </div>
           <div class="action-row">
-            <button class="primary" @click="store.save()">现在就存一次</button>
+            <button class="primary" @click="doExport()">导出存档（复制文本）</button>
+            <button @click="doExportFile()">导出为文件</button>
+            <button @click="store.save()">现在就存一次</button>
             <button @click="store.wipeSave()">删档（不可恢复）</button>
+          </div>
+          <div class="small" style="margin-top: 8px">
+            换设备玩法：在这台设备导出，到新设备的标题画面点「导入存档」粘贴进去。导入会覆盖新设备上的当前进度。
           </div>
         </section>
 
@@ -192,6 +230,20 @@ function actListen(): void {
             <div class="kv"><span class="k">主动行动次数</span><span class="num">{{ s.stats.actions }}</span></div>
           </div>
         </section>
+      </div>
+    </div>
+
+    <!-- 存档文本（剪贴板不可用时手动复制） -->
+    <div v-if="exportOpen" class="overlay">
+      <div class="modal">
+        <h2>存档文本</h2>
+        <p class="small">长按全选复制（或点下面的按钮），粘贴到微信、备忘录或新设备的导入框里。</p>
+        <textarea :value="exportText" readonly style="width: 100%; height: 200px"></textarea>
+        <div class="actions">
+          <button class="primary" @click="copyFromBox()">复制</button>
+          <button @click="doExportFile()">存成文件</button>
+          <button @click="exportOpen = false">关闭</button>
+        </div>
       </div>
     </div>
   </div>
